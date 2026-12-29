@@ -75,7 +75,33 @@ p{margin:0}a{color:inherit}
 .cardlink{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--acc);min-height:40px}
 .search .sgo{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:12px;border:0;background:var(--lime);color:#111;display:grid;place-items:center;cursor:pointer}
 #sq{padding-right:54px}
-#pg-sea{margin:0 -18px}
+#pg-sea{position:fixed;inset:0;margin:0;z-index:2;background:#000}
+#pg-sea .seatop{position:absolute;top:0;left:0;right:0;z-index:6;padding:calc(10px + env(safe-area-inset-top)) 14px 26px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));color:#fff}
+#pg-sea .seatop .ib{background:rgba(0,0,0,.35);color:#fff;border-color:transparent}
+#pg-sea .seamsg{color:rgba(255,255,255,.75)}
+#pg-sea .seafeed,#pfeed .seafeed{height:100%}
+.sv video.tall,.sv img.tall{object-fit:cover}
+.sv img.fit{width:100%;height:100%;object-fit:contain}
+#pg-sea .sv .ov{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.scrub{position:absolute;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));height:24px;z-index:4;touch-action:none;cursor:pointer}
+.scrub::before,.scrub i{content:'';position:absolute;left:0;top:50%;height:3px;transform:translateY(-50%);border-radius:3px}
+.scrub::before{right:0;background:rgba(255,255,255,.3)}
+.scrub i{width:0;background:#fff}
+.scrub.drag::before,.scrub.drag i{height:6px}
+.sv .pz{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.45);display:none;place-items:center;color:#fff;pointer-events:none;z-index:3}
+.sv.paused .pz{display:grid}
+.sv .acts{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top));display:flex;gap:8px;z-index:5}
+.sv .acts .more{position:static}
+#pg-sea .sv .snd{top:calc(64px + env(safe-area-inset-top))}
+#pg-sea .sv .acts{top:calc(112px + env(safe-area-inset-top))}
+#pfeed{position:fixed;inset:0;z-index:80;background:#000}
+#dlg,#gate{z-index:95!important}
+#toast{z-index:96!important}
+#pfeed .pfx{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:9;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
+#pfeed .sv .ov{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#pfeed .scrub{bottom:calc(12px + env(safe-area-inset-bottom))}
+#pfeed .sv .acts{top:calc(64px + env(safe-area-inset-top))}
+#pfeed .sv .snd{top:calc(12px + env(safe-area-inset-top))}
 .seatop{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:linear-gradient(var(--bg),rgba(0,0,0,0))}
 .seatop b{font:800 20px Outfit,sans-serif}
 .seafeed{height:calc(100dvh - 58px - 70px - env(safe-area-inset-bottom));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
@@ -124,7 +150,7 @@ p{margin:0}a{color:inherit}
 .psgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .psgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .sv .snd{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
-.sv .more{position:absolute;right:12px;top:60px;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.sv .more{position:absolute;right:12px;top:110px;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 .seaempty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft);gap:12px;align-content:center}
 .sv .ld{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;pointer-events:none}
 .sv .ld .ring2{width:54px;height:54px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--lime);animation:spin 1s linear infinite}
@@ -412,7 +438,7 @@ details p{color:var(--soft);padding:0 0 14px}
  </a>
  <a class="btn lime cta" href="#value" id="hCta">Prove your first skill</a>
  <p class="hint" style="text-align:center;margin-top:8px">New today: <span id="hToday"></span></p>
- <a class="cardlink" href="#card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M14 15h3"/></svg>View my Value Card</a>
+
  <div class="box startbox" id="hStart">
   <div class="trow"><b style="font-family:Outfit,sans-serif;font-size:17px">Start here</b><small id="hStep" style="color:var(--grey);font-size:13px"></small></div>
   <div class="sbar"><i id="hSbar"></i></div>
@@ -515,27 +541,14 @@ details p{color:var(--soft);padding:0 0 14px}
   <div id="mePv"></div>
  </div>
  <div id="meGuest">
- <div class="top"><span></span><a class="ib" href="#me/menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
- <a class="btn ghost webonly" id="meLogin" href="#me/login" hidden style="margin:0 0 14px">I already have an account. Log in</a>
- <a class="prof" href="#me/profile"><span class="ava" id="mAva"></span><span><b><span id="mName">Add your name</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></b><span class="pill" id="mLv">Seed</span></span></a>
- <div class="rows">
-  <a href="#value"><span>Value reading</span><span class="r"><span class="vs" aria-hidden="true"></span><b id="mPts" style="color:var(--ink)">5</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/public" id="mPub"><span>My public profile</span><span class="r"><b id="mUn" style="color:var(--acc)">Create</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/skills"><span>Proven skills</span><span class="r"><b id="mSk" style="color:var(--acc)">0</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
- </div>
- <div class="tiles">
-  <a href="#me/skills"><span class="c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>My skills</a>
-  <a href="#card"><span class="c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>Value Card</a>
-  <a href="#value"><span class="c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg></span>Courses</a>
- </div>
- <div class="rows">
-  <a href="#me/prices"><span>Services and prices</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/start"><span>Tell us your situation</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/mentorship"><span>Mentorship</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/how"><span>How How2Fish works</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/faq"><span>Questions people ask</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-  <a href="#me/contact"><span>Contact us</span><span class="r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
- </div>
+ <div class="top"><h2>Me</h2><a class="ib" href="#me/menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+ <a class="pv-head" href="#me/profile" style="text-decoration:none;color:inherit"><span class="ava" id="mAva"></span><div><h2 id="mName">Add your name</h2><div class="u">No account yet</div></div></a>
+ <div class="pv-val"><div><small style="color:var(--grey);font-size:13px">Value reading</small><div class="n"><b id="mPts">5</b><span>/ 1,000 <span class="vs" role="img" aria-label="value"></span></span></div></div><span class="pill" id="mLv">Seed</span></div>
+ <div class="pv-stats"><div><b id="mSk">0</b><span>Skills proven</span></div><div><b>0</b><span>Photos</span></div><div><b>0</b><span>Videos</span></div></div>
+ <a class="btn lime" href="#me/profile" style="width:100%;margin-top:16px">Create my account</a>
+ <a class="btn ghost webonly" id="meLogin" href="#me/login" hidden style="width:100%;margin-top:10px">I already have an account. Log in</a>
+ <p class="hint" style="text-align:center">This is how people will see you. Create your account to show your work, get found and get hired.</p>
+ <span id="mUn" hidden></span>
  <p class="fine"><b style="color:var(--acc)">Learn. Create. Fish.</b></p>
  </div>
 </section>
@@ -819,11 +832,13 @@ details p{color:var(--soft);padding:0 0 14px}
   <div class="trow2"><button type="button" class="btn lime" id="rcDl">Download receipt</button><button type="button" class="btn ghost" id="rcX">Close</button></div>
  </div>
 </div>
+<div id="pfeed" hidden><button type="button" class="pfx" id="pfX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="seafeed" id="pfL"></div></div>
 <button type="button" class="uppill" id="upPill" hidden aria-label="Open your post"><span class="upt" id="upT">Posting…</span><span class="pbar"><i id="upBar"></i></span></button>
 <div class="sheet gate" id="dlg" hidden>
  <div class="tester" role="alertdialog" aria-modal="true" aria-labelledby="dTitle" aria-describedby="dText">
   <b id="dTitle" style="font-family:Outfit,sans-serif;font-size:19px"></b>
   <p class="tinfo" id="dText"></p>
+  <label id="dInWrap" hidden>Your words<textarea id="dIn" style="min-height:80px"></textarea></label>
   <label id="dPwWrap" hidden>Your password<input id="dPw" type="password" autocomplete="current-password"></label>
   <p class="err" id="dErr" hidden></p>
   <div class="trow2"><button type="button" class="btn lime" id="dOk"></button><button type="button" class="btn ghost" id="dNo">Cancel</button></div>
@@ -1203,7 +1218,7 @@ const draw = last => {
  $('vmsg').innerHTML = last ? `${last}. ${tip}` : tip;
  $('hPts').textContent = fmt; $('hFill').style.width = pct + '%'; $('hLv').textContent = L[k].n;
 
- $('mPts').textContent = fmt; $('mLv').textContent = `${L[k].n} · ${fmt}`; $('mSk').textContent = proven().length;
+ $('mPts').textContent = fmt; $('mLv').textContent = L[k].n; $('mSk').textContent = proven().length;
  document.querySelectorAll('[data-f]').forEach(c => c.setAttribute('aria-pressed', st.facts.includes(c.dataset.f)));
  const mine = proven();
  $('mineWrap').hidden = !mine.length; $('mine').innerHTML = mine.map(id => `<span>✓ ${esc(labelOf(id))}</span>`).join('');
@@ -1271,14 +1286,15 @@ $('facts').addEventListener('click', e => {
 });
 // ---- dialog ----
 let dlgCb = null;
-const dialog = ({title, text, ok, danger, password, check}) => new Promise(res => {
+const dialog = ({title, text, ok, danger, password, check, field}) => new Promise(res => {
+ $('dInWrap').hidden = !field; if (field) { $('dIn').value = field.value || ''; $('dIn').maxLength = field.max || 150; }
  $('dTitle').textContent = title; $('dText').textContent = text; $('dOk').textContent = ok;
  $('dOk').className = 'btn ' + (danger ? 'red' : 'lime'); $('dPwWrap').hidden = !password; $('dPw').value = ''; $('dErr').hidden = true;
  $('dlg').hidden = false; (password ? $('dPw') : $('dNo')).focus();
  dlgCb = async yes => {
   if (!yes) { $('dlg').hidden = true; dlgCb = null; return res(false); }
   if (check) { $('dOk').disabled = true; const msg = await check($('dPw').value); $('dOk').disabled = false; if (msg) { $('dErr').textContent = msg; $('dErr').hidden = false; return; } }
-  $('dlg').hidden = true; dlgCb = null; res(true);
+  $('dlg').hidden = true; dlgCb = null; res(field ? $('dIn').value : true);
  };
 });
 $('dOk').addEventListener('click', () => dlgCb?.(true));
@@ -1698,13 +1714,14 @@ const renderProfile = (box, uid, tab, top) => {
  if (top) top.textContent = '@' + p.uname;
  const seaP = SEA.filter(x => x.uid === p.uid), revs = reviewsOf(p.uid);
  const tabs = [['proofs', 'Proofs'], ['photos', 'Photos'], ['videos', 'Videos'], ['reviews', `Reviews${revs.length ? ' ' + revs.length : ''}`], ['courses', 'Courses']];
- const seaPh = seaP.filter(x => !x.video).flatMap(x => x.photos.map(id => ({id, label: x.skill || 'Sea', type: 'image'})));
- imgs.push(...seaPh);
+ const seaPh = seaP.filter(x => !x.video).flatMap(x => x.photos.map(id => ({id, label: x.skill || 'Sea', type: 'image', post: x})));
+ imgs.unshift(...seaPh);
  let body = '';
  if (tab === 'proofs') body = sk.length ? `<div class="plist">${sk.map(s => `<div class="prf"><span class="ic">${svg(ICON[s.mode] || ICON.check)}</span><span class="tx"><b>✓ ${esc(s.label)}</b><span>${esc(MODEHOW[s.mode] || 'AI-checked')} · ${s.d ? new Date(Number(s.d)).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : ''}</span>${s.text ? `<span style="display:block;margin-top:4px;color:var(--soft);font-style:italic">“${esc(s.text)}”</span>` : ''}</span><span class="sc">${Number(s.score) || 0}/10</span></div>`).join('')}</div>` : '<p class="empty2">No proven skills yet.</p>';
- if (tab === 'photos') body = imgs.length ? `<div class="grid3">${imgs.map(m => `<button type="button" data-lb="image" data-src="${mediaUrl(m)}"><img loading="lazy" src="${mediaUrl(m)}" alt="${esc(m.label)} proof"><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No photo proof yet.</p>';
- const allV = [...seaP.filter(x => x.video).map(x => ({id: x.video, label: x.skill || (x.tags[0] ? '#' + x.tags[0] : 'Sea'), type:'video'})), ...vids];
- if (tab === 'videos') body = allV.length ? `<div class="grid3">${allV.map(m => `<button type="button" data-lb="video" data-src="${mediaUrl(m)}"><video preload="metadata" muted playsinline src="${mediaUrl(m)}#t=0.5"></video><span class="pl">${svg(ICON.play, 18)}</span><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No video proof yet.</p>';
+ if (tab === 'photos') body = imgs.length ? `<div class="grid3">${imgs.map((m, i) => `<button type="button" data-vt="photos" data-vi="${i}"><img loading="lazy" src="${mediaUrl(m)}" alt="${esc(m.label)} proof"><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No photo proof yet.</p>';
+ const allV = [...seaP.filter(x => x.video).map(x => ({id: x.video, label: x.skill || (x.tags[0] ? '#' + x.tags[0] : 'Sea'), type:'video', post: x})), ...vids];
+ box._pv = {photos: imgs, videos: allV};
+ if (tab === 'videos') body = allV.length ? `<div class="grid3">${allV.map((m, i) => `<button type="button" data-vt="videos" data-vi="${i}"><video preload="metadata" muted playsinline src="${mediaUrl(m)}#t=0.5"></video><span class="pl">${svg(ICON.play, 18)}</span><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No video proof yet.</p>';
  if (tab === 'courses') body = '<p class="empty2">No How2Fish courses finished yet. Courses are coming soon.</p>';
  if (tab === 'reviews') body = revs.length ? `<div class="rvl">${revs.map(r => { const w = whoOf(r.from); return `<div class="r"><div class="s" aria-label="${r.rv.s} out of 5">${'★'.repeat(r.rv.s)}${'☆'.repeat(5 - r.rv.s)}</div>${r.rv.t ? `<p style="margin:6px 0">${esc(r.rv.t)}</p>` : ''}<small class="hint">${w ? '@' + esc(w.uname) : 'A How2Fish user'} · hired through How2Fish · ${new Date(r.rv.d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</small></div>`; }).join('')}</div>` : `<p class="empty2">No reviews yet. Reviews come only from people who contacted ${esc(first)} through How2Fish.</p>`;
  box.innerHTML = `<div class="pv-head"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : "")}</span><div><h2>${esc(p.name || p.uname)}</h2><div class="u">@${esc(p.uname)}</div>${p.role ? `<div class="role">${esc(p.role)}</div>` : ''}</div></div>
@@ -1778,6 +1795,7 @@ const profClick = e => {
  const rs = e.target.closest('[data-rvsend]'); if (rs) { const box = rs.closest('[data-rvbox]'); sendReview(box, box.dataset.rvbox); return; }
  const own = e.currentTarget.id === 'mePv';
  const t = e.target.closest('[data-pt]'); if (t) { if (own) { meTab = t.dataset.pt; renderMe(); } else { pvTab = t.dataset.pt; renderPV(); } return; }
+ const vb = e.target.closest('[data-vi]'); if (vb) { const box = e.currentTarget, list = box._pv?.[vb.dataset.vt] || []; openViewer(list.map(m => ({type: m.type || (vb.dataset.vt === 'videos' ? 'video' : 'image'), id: m.id, label: m.label, post: m.post})), +vb.dataset.vi); return; }
  const b = e.target.closest('[data-lb]'); if (!b) return;
  const src = b.dataset.src; if (!okSrc(src)) return;
  $('pVid').dataset.m = '';
@@ -1961,16 +1979,17 @@ const checkRemoved = docs => {
 const isToday = d => new Date(d).toDateString() === new Date().toDateString();
 const postBadge = x => x.pf ? `<span class="pbadge">✓ Proof: ${esc(x.skill || 'work')}${x.v ? ` · +${x.v}` : ''}</span>` : (x.skill ? `<span class="pbadge np">${esc(x.skill)}</span>` : '');
 const postText = x => x.did ? `<div class="cap">${esc(x.did)}</div>${x.used ? `<div class="wk">Used: ${esc(x.used)}</div>` : ''}${x.res ? `<div class="wk">Result: ${esc(x.res)}</div>` : ''}` : (x.cap ? `<div class="cap">${esc(x.cap)}</div>` : '');
+const seaPostHtml = (x, one) => { const p = whoOf(x.uid) || {uname: 'someone'}, mine = x.uid === MYID, photos = one ? [one] : x.photos; return `<div class="sv" data-sv="${esc(x.uid)}|${esc(x.id)}">
+  ${x.video ? `<video data-src="${BLOB(x.video)}" playsinline loop muted preload="none"></video><div class="ld" hidden><div class="ring2"></div><span></span></div><span class="pz">${svg(ICON.play, 34)}</span><div class="scrub" data-scrub><i></i></div>
+  <button type="button" class="snd" data-snd aria-label="Turn sound on">${svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>', 20)}</button>` : photos.length === 1 ? `<img class="fit" src="${BLOB(photos[0])}" alt="${esc(x.skill || 'Work')} photo">` : `<div class="ph">${photos.map(ph => `<img loading="lazy" src="${BLOB(ph)}" alt="${esc(x.skill || 'Work')} photo">`).join('')}</div><span class="phn">${photos.length} photos · swipe</span>`}
+  ${mine || IS_OWNER ? `<div class="acts">${mine ? '<button type="button" class="more" data-sedit>Edit</button>' : ''}<button type="button" class="more" data-sdel>Delete</button></div>` : ''}
+  <div class="ov"><a class="who" href="#search/p/${encodeURIComponent(x.uid)}"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : '')}</span>@${esc(p.uname)} <span style="font-weight:500;opacity:.8">· value ${fmtN(Number(p.value) || 0)}</span></a>${postBadge(x)}${postText(x)}<div class="tg">${x.tags.map(t => `<a href="#search" data-tagq="${esc(t)}">#${esc(t)}</a>`).join('')}</div></div>
+ </div>`; };
 const renderSea = () => {
  const list = SEA.filter(x => whoOf(x.uid)).slice(0, 80);
  seaObs?.disconnect();
  if (!list.length) { $('seaFeed').innerHTML = `<div class="seaempty"><b style="color:var(--ink);font-size:18px">The Sea is quiet for now</b><span>${!DB ? 'The Sea works when How2Fish is open inside Claude while you’re signed in.' : 'Show real work you did with what you have, and earn value for it.'}</span>${DB ? '<button type="button" class="btn lime" data-seapost>Post a video</button>' : ''}</div>`; return; }
- $('seaFeed').innerHTML = list.map(x => { const p = whoOf(x.uid), mine = x.uid === MYID; return `<div class="sv" data-sv="${esc(x.uid)}|${esc(x.id)}">
-  ${x.video ? `<video data-src="${BLOB(x.video)}" playsinline loop muted preload="none"></video><div class="ld" hidden><div class="ring2"></div><span></span></div>
-  <button type="button" class="snd" data-snd aria-label="Turn sound on">${svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>', 20)}</button>` : `<div class="ph">${x.photos.map(ph => `<img loading="lazy" src="${BLOB(ph)}" alt="${esc(x.skill || 'Work')} photo">`).join('')}</div>${x.photos.length > 1 ? `<span class="phn">${x.photos.length} photos · swipe</span>` : ''}`}
-  ${mine || IS_OWNER ? '<button type="button" class="more" data-sdel>Delete</button>' : ''}
-  <div class="ov"><a class="who" href="#search/p/${encodeURIComponent(x.uid)}"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : '')}</span>@${esc(p.uname)} <span style="font-weight:500;opacity:.8">· value ${fmtN(Number(p.value) || 0)}</span></a>${postBadge(x)}${postText(x)}<div class="tg">${x.tags.map(t => `<a href="#search" data-tagq="${esc(t)}">#${esc(t)}</a>`).join('')}</div></div>
- </div>`; }).join('');
+ $('seaFeed').innerHTML = list.map(x => seaPostHtml(x)).join('');
  seaObs = new IntersectionObserver(es => es.forEach(e => { const el = e.target, v = el.querySelector('video'); if (e.isIntersecting && e.intersectionRatio > .6) startSv(el); else if (v) { v.pause(); } }), {root: $('seaFeed'), threshold: [0, .6, 1]});
  $('seaFeed').querySelectorAll('.sv').forEach(el => seaObs.observe(el));
 };
@@ -1986,7 +2005,42 @@ const startSv = async el => {
 };
 document.addEventListener('error', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.closest?.('.sv') && v.dataset.ready) { const el = v.closest('.sv'); if (!el.querySelector('.vbad')) { const m = document.createElement('div'); m.className = 'ld vbad'; m.innerHTML = '<span style="position:static;padding:20px;text-align:center">This video can’t play on this phone.</span>'; el.appendChild(m); } } }, true);
 const pauseSea = () => document.querySelectorAll('#seaFeed video').forEach(v => v.pause());
-$('seaFeed').addEventListener('click', async e => {
+// tall (phone-shaped) videos and photos fill the screen like Reels; others show whole
+document.addEventListener('loadedmetadata', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.closest?.('.sv') && v.videoWidth) v.classList.toggle('tall', v.videoHeight / v.videoWidth > 1.45); }, true);
+document.addEventListener('load', e => { const im = e.target; if (im.tagName === 'IMG' && im.closest?.('.sv') && im.naturalWidth) im.classList.toggle('tall', im.naturalHeight / im.naturalWidth > 1.45); }, true);
+let scrubEl = null;
+const scrubAt = (el, x) => { const v = el.closest('.sv').querySelector('video'), r = el.getBoundingClientRect(), f = Math.max(0, Math.min(1, (x - r.left) / r.width)); if (v && isFinite(v.duration) && v.duration > 0) { v.currentTime = f * v.duration; el.querySelector('i').style.width = f * 100 + '%'; } };
+document.addEventListener('pointerdown', e => { const s = e.target.closest('[data-scrub]'); if (!s) return; e.preventDefault(); scrubEl = s; s.classList.add('drag'); try { s.setPointerCapture(e.pointerId); } catch {} scrubAt(s, e.clientX); });
+document.addEventListener('pointermove', e => { if (scrubEl) scrubAt(scrubEl, e.clientX); });
+const endScrub = () => { if (scrubEl) { scrubEl.classList.remove('drag'); scrubEl = null; } };
+document.addEventListener('pointerup', endScrub); document.addEventListener('pointercancel', endScrub);
+document.addEventListener('timeupdate', e => { const v = e.target; if (v.tagName !== 'VIDEO' || !v.duration || scrubEl) return; const i = v.closest?.('.sv')?.querySelector('[data-scrub] i'); if (i) i.style.width = (v.currentTime / v.duration * 100) + '%'; }, true);
+// ---- swipe through a profile's photos or videos ----
+let pfObs = null;
+const openViewer = (items, idx) => {
+ if (!items || !items.length) return;
+ pfObs?.disconnect(); pauseSea();
+ $('pfL').innerHTML = items.map(it => it.post ? seaPostHtml(it.post, it.type === 'image' ? it.id : null) : `<div class="sv" data-sv="">${it.type === 'video' ? `<video data-src="${BLOB(it.id)}" playsinline loop muted preload="none"></video><div class="ld" hidden><div class="ring2"></div><span></span></div><span class="pz">${svg(ICON.play, 34)}</span><div class="scrub" data-scrub><i></i></div><button type="button" class="snd" data-snd aria-label="Turn sound on">${svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>', 20)}</button>` : `<img class="fit" src="${BLOB(it.id)}" alt="">`}<div class="ov"><span class="pbadge">✓ Proof: ${esc(it.label)}</span></div></div>`).join('');
+ $('pfeed').hidden = false;
+ const L2 = $('pfL'); L2.scrollTop = 0;
+ requestAnimationFrame(() => { L2.scrollTop = idx * L2.clientHeight; });
+ pfObs = new IntersectionObserver(es => es.forEach(e => { const el = e.target, v = el.querySelector('video'); if (e.isIntersecting && e.intersectionRatio > .6) startSv(el); else if (v) v.pause(); }), {root: L2, threshold: [0, .6, 1]});
+ L2.querySelectorAll('.sv').forEach(el => pfObs.observe(el));
+};
+const closeViewer = () => { pfObs?.disconnect(); $('pfL').querySelectorAll('video').forEach(v => v.pause()); $('pfL').innerHTML = ''; $('pfeed').hidden = true; };
+$('pfX').addEventListener('click', closeViewer);
+const feedClick = async e => {
+ const ed = e.target.closest('[data-sedit]');
+ if (ed) {
+  const [uid, id] = ed.closest('.sv').dataset.sv.split('|'); if (uid !== MYID || !DB) return;
+  try {
+   const ref = DB.doc('sea/' + uid), snap = await ref.get(), posts = snap.exists && Array.isArray(snap.data().posts) ? snap.data().posts : [], p = posts.find(q => q.id === id); if (!p) return;
+   const t = await dialog({title:'Edit your post', text:'Change what you wrote about this work. The value it earned stays the same.', ok:'Save', field:{value: p.did || p.cap || '', max:150}});
+   if (t === false) return; const v = String(t).trim(); if (v.length < 3) { toast('Write a few words about what you did.'); return; }
+   p.did = v.slice(0, 150); p.cap = p.did; await ref.set({posts, updated: Date.now()}); toast('Post updated.');
+  } catch { toast('That didn’t save. Try again.'); }
+  return;
+ }
  const snd = e.target.closest('[data-snd]');
  if (snd) { const v = snd.closest('.sv').querySelector('video'); v.muted = !v.muted; snd.innerHTML = svg(v.muted ? '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>' : '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>', 20); snd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); return; }
  const del = e.target.closest('[data-sdel]');
@@ -1995,13 +2049,18 @@ $('seaFeed').addEventListener('click', async e => {
   const mineDel = uid === MYID, ownV = mineDel ? Number(st.seaV?.[id]) || 0 : 0;
   if (!await dialog({title:'Delete this post?', text:'It will be removed from the Sea and from the profile.' + (ownV ? ` The ${ownV} value you earned from it will be taken back. Your value history keeps a record.` : '') + ' This can’t be undone.', ok:'Delete post', danger:true})) return;
   try { const ref = DB.doc('sea/' + uid), snap = await ref.get(); const posts = (snap.exists && Array.isArray(snap.data().posts) ? snap.data().posts : []); const gone = posts.find(p => p.id === id); await ref.set({posts: posts.filter(p => p.id !== id), updated: Date.now()});
+  if (del.closest('#pfL')) del.closest('.sv').remove();
   if (mineDel) { const sk = gone?.skill || 'work'; const had = st.seaV && id in st.seaV; if (had) delete st.seaV[id]; (st.hist || []).forEach(h => { if (h.pid === id) h.gone = true; }); if (ownV) logV(-ownV, 'del', 'Post deleted: ' + sk, 'You deleted this post, so the value it earned was taken back.', {sk}); else save(); draw(''); } if (gone && uid === MYID && ASSETS) { try { await ASSETS.delete(gone.video); } catch {} } toast('Post deleted.'); }
   catch { toast('That video couldn’t be deleted. Try again.'); }
   return;
  }
  if (e.target.closest('[data-seapost]')) openPost();
- if (e.target.tagName === 'VIDEO') { const v = e.target; v.paused ? v.play().catch(() => {}) : v.pause(); }
-});
+ if (e.target.tagName === 'VIDEO') { const v = e.target; v.dataset.user = '1'; if (v.paused) v.play().catch(() => {}); else v.pause(); v.closest('.sv')?.classList.toggle('paused', !v.paused ? false : true); }
+};
+$('seaFeed').addEventListener('click', feedClick);
+$('pfL').addEventListener('click', feedClick);
+document.addEventListener('play', e => { e.target.closest?.('.sv')?.classList.remove('paused'); }, true);
+document.addEventListener('pause', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.closest?.('.sv') && document.activeElement !== null) setTimeout(() => { if (v.paused && v.dataset.user) v.closest('.sv').classList.add('paused'); }, 0); }, true);
 document.addEventListener('click', e => { const t = e.target.closest('[data-tagq]'); if (!t) return; e.preventDefault(); $('sq').value = t.dataset.tagq; location.hash = '#search'; setTimeout(renderSearch, 0); });
 
 // posting: "Show your work"
@@ -2417,6 +2476,7 @@ const route = () => {
  if (sub === 'password') preparePw();
  if (sub === 'menu') drawSettings();
  if (sub === 'history') drawHist();
+ if (!$('pfeed').hidden) closeViewer();
  if (!$('rcpt').hidden && sub !== 'history') $('rcpt').hidden = true;
  if (WEB()) drawWeb();
  if (tab === 'me' && !sub) { const acct = !!st.me.uname && !!DB && !!MYID; $('meAcct').hidden = !acct; $('meGuest').hidden = acct; if (acct) renderMe(); }
