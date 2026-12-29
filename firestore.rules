@@ -1,0 +1,37 @@
+rules_version = '2';
+// How2Fish database rules. Paste these in Firebase > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function blocked(uid) {
+      return exists(/databases/$(db)/documents/content/blocked)
+        && uid in get(/databases/$(db)/documents/content/blocked).data.get('ids', []);
+    }
+
+    // Public profiles: anyone can read; only the person (or the owner) can change theirs.
+    match /profiles/{uid} {
+      allow read: if true;
+      allow write: if isOwner() || (signedIn() && request.auth.uid == uid && !blocked(uid));
+    }
+    // The Sea: anyone can watch; only the person (or the owner) can post or delete theirs.
+    match /sea/{uid} {
+      allow read: if true;
+      allow write: if isOwner() || (signedIn() && request.auth.uid == uid && !blocked(uid));
+    }
+    // Rewire videos, courses, prices, daily skills, settings, blocked list: owner only.
+    match /content/{doc} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    // Private progress (quick facts, listens, skills) and password check: the person only.
+    match /data/users/{uid}/{doc} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    // Owners are added by hand in the Firebase console.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
