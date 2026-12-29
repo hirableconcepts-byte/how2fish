@@ -89,6 +89,40 @@ p{margin:0}a{color:inherit}
 .sv .cap{font-size:14.5px;line-height:1.4}
 .sv .tg{display:flex;flex-wrap:wrap;gap:6px}
 .sv .tg a{font-size:12.5px;font-weight:700;text-decoration:none;color:#111;background:var(--lime);border-radius:999px;padding:2px 10px}
+.sv .ph{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sv .ph::-webkit-scrollbar{display:none}
+.sv .ph img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.sv .phn{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:3px 10px;pointer-events:none}
+.pbadge{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;font-size:12.5px;font-weight:800;color:#111;background:var(--lime);border-radius:999px;padding:3px 10px}
+.pbadge.np{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.sv .wk{font-size:13px;line-height:1.4;opacity:.92}
+.seamsg{display:block;font-size:11.5px;font-weight:600;color:var(--grey);text-align:center}
+.hist{display:grid}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hrow:last-child{border-bottom:0}
+.hrow .t{min-width:0}
+.hrow .t b{display:block;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .t span{display:block;font-size:12.5px;color:var(--grey)}
+.hrow .dv{flex:none;font:800 16px Outfit,sans-serif}
+.dv.up{color:var(--acc)} .dv.dn{color:#ff7a6b} .dv.zero{color:var(--grey)}
+.hrow.gone{opacity:.45;cursor:default}
+.hday{font-size:12.5px;font-weight:700;color:var(--grey);margin:16px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.rc{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.rc .rlogo{height:34px;justify-self:center}
+.rc .amt{text-align:center;font:800 40px Outfit,sans-serif}
+.rc .ok{justify-self:center;font-size:13px;font-weight:700;color:#111;background:var(--lime);border-radius:999px;padding:3px 12px}
+.rc .ok.no{background:#ff7a6b}
+.rc dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:6px 0 0;font-size:14px}
+.rc dt{color:var(--grey)} .rc dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.rc .th{width:100%;max-height:200px;object-fit:cover;border-radius:14px}
+.stars{display:flex;gap:6px}
+.stars button{font-size:28px;line-height:1;border:0;background:none;color:var(--line);cursor:pointer;padding:2px}
+.stars button[aria-pressed=true]{color:#F2C94C}
+.rvl{display:grid;gap:12px}
+.rvl .r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.rvl .s{color:#F2C94C;letter-spacing:2px}
+.psgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.psgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .sv .snd{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
 .sv .more{position:absolute;right:12px;top:60px;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 .seaempty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft);gap:12px;align-content:center}
@@ -379,6 +413,10 @@ details p{color:var(--soft);padding:0 0 14px}
  <a class="btn lime cta" href="#value" id="hCta">Prove your first skill</a>
  <p class="hint" style="text-align:center;margin-top:8px">New today: <span id="hToday"></span></p>
  <a class="cardlink" href="#card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M14 15h3"/></svg>View my Value Card</a>
+ <div class="box" id="hHist" style="margin:14px 0">
+  <div class="trow"><b style="font-family:Outfit,sans-serif;font-size:17px">Value history</b><a href="#home/history" style="color:var(--acc);font-weight:700;font-size:14px;text-decoration:none">See all</a></div>
+  <div class="hist" id="hHistL"></div>
+ </div>
  <div class="box startbox" id="hStart">
   <div class="trow"><b style="font-family:Outfit,sans-serif;font-size:17px">Start here</b><small id="hStep" style="color:var(--grey);font-size:13px"></small></div>
   <div class="sbar"><i id="hSbar"></i></div>
@@ -434,7 +472,7 @@ details p{color:var(--soft);padding:0 0 14px}
 
 <!-- ============ SEA ============ -->
 <section class="pg" id="pg-sea" hidden>
- <div class="seatop"><button type="button" class="ib" id="seaAdd" aria-label="Post a video to the Sea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><b>Sea</b><span style="width:42px"></span></div>
+ <div class="seatop"><button type="button" class="ib" id="seaAdd" aria-label="Post a video to the Sea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span><b>Sea</b><small class="seamsg">Real people. Real work.</small></span><span style="width:42px"></span></div>
  <div class="seafeed" id="seaFeed"></div>
 </section>
 
@@ -540,6 +578,11 @@ details p{color:var(--soft);padding:0 0 14px}
  <a class="btn lime" href="#value" style="margin-top:14px">Prove a skill</a>
 </section>
 
+<section class="pg sub" id="sub-history" hidden>
+ <div class="subhd"><button class="ib" type="button" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Value history</h2></div>
+ <p class="hint" style="margin-top:0">Every change to your value reading, newest first. Tap a line to see its receipt. History can’t be deleted.</p>
+ <div class="hist" id="histL"></div>
+</section>
 <section class="pg sub" id="sub-login" hidden>
  <div class="subhd"><button class="ib" type="button" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Log in</h2></div>
  <div class="field">
@@ -752,10 +795,17 @@ details p{color:var(--soft);padding:0 0 14px}
 </div>
 <div class="sheet" id="postSheet" hidden>
  <div class="tester" role="dialog" aria-modal="true" aria-labelledby="psTitle">
-  <div class="trow"><b id="psTitle">Post to the Sea</b><span style="display:flex;gap:8px"><button type="button" class="ib" id="psMin" aria-label="Minimize" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ib" id="psClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
-  <label class="btn ghost" id="psPick" style="cursor:pointer">Choose a video<input type="file" id="psFile" accept="video/*" hidden></label>
+  <div class="trow"><b id="psTitle">Show your work</b><span style="display:flex;gap:8px"><button type="button" class="ib" id="psMin" aria-label="Minimize" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ib" id="psClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <p class="hint" style="margin:0">The Sea is for real work. Post a video or photos of you using your skill with what you have: baking, hair, marketing, sewing, fixing, anything. Real proof earns value.</p>
+  <label>Which skill is this?<input id="psSkill" list="psSkills" maxlength="40" placeholder="e.g. Baking, Hair braiding, Marketing" autocomplete="off"></label><datalist id="psSkills"></datalist>
+  <label class="btn ghost" id="psPick" style="cursor:pointer">Add a video or photos<input type="file" id="psFile" accept="video/*,image/*" multiple hidden></label>
   <video id="psPrev" playsinline controls muted hidden style="width:100%;max-height:300px;border-radius:14px;background:#000"></video>
-  <label id="psCapW" hidden>Caption <small style="font-weight:500;color:var(--grey)">Optional</small><textarea id="psCap" maxlength="150" placeholder="What is this video about?" style="min-height:70px"></textarea></label>
+  <div class="psgrid" id="psPh" hidden></div>
+  <div id="psQ" hidden style="display:grid;gap:12px">
+   <label>What did you do?<textarea id="psDid" maxlength="150" placeholder="e.g. I baked a two-layer birthday cake for a customer" style="min-height:64px"></textarea></label>
+   <label>What did you use? <small style="font-weight:500;color:var(--grey)">Optional</small><input id="psUsed" maxlength="100" placeholder="e.g. My phone, ₦3,000 of flour and sugar, a borrowed oven"></label>
+   <label>What happened? <small style="font-weight:500;color:var(--grey)">Optional</small><input id="psRes" maxlength="100" placeholder="e.g. Sold it for ₦8,000. The customer loved it."></label>
+  </div>
   <div id="psTagW" hidden style="display:grid;gap:8px">
    <b style="font-size:14px">Tag your video <small style="font-weight:500;color:var(--grey)">Pick up to 5, so the right people find it</small></b>
    <div class="ptags" id="psTags"></div>
@@ -763,8 +813,14 @@ details p{color:var(--soft);padding:0 0 14px}
   </div>
   <div id="psBarW" hidden style="display:grid;gap:6px"><div class="pbar"><i id="psBar"></i></div><p class="hint" id="psBarT" style="margin:0"></p></div>
   <p class="hint" id="psPrep" hidden></p>
-  <button type="button" class="btn lime" id="psGo" hidden>Post to the Sea</button>
+  <button type="button" class="btn lime" id="psGo" hidden>Post my work</button>
   <p class="tstat" id="psStat" aria-live="polite"></p>
+ </div>
+</div>
+<div class="sheet" id="rcpt" hidden>
+ <div class="tester" role="dialog" aria-modal="true" aria-label="Value receipt">
+  <div id="rcBody"></div>
+  <div class="trow2"><button type="button" class="btn lime" id="rcDl">Download receipt</button><button type="button" class="btn ghost" id="rcX">Close</button></div>
  </div>
 </div>
 <button type="button" class="uppill" id="upPill" hidden aria-label="Open your post"><span class="upt" id="upT">Posting…</span><span class="pbar"><i id="upBar"></i></span></button>
@@ -980,15 +1036,33 @@ const okSrc = v => typeof v === 'string' && (/^\/_blob\/[\w-]+$/.test(v) || !!wi
 const WEB = () => { try { return !!USER?.signIn; } catch { return false; } };
 let st = {facts:[], ver:{}, listen:{}, me:{}};
 const DBREADY = () => { try { return !!DB && !!MYID && !!st.me.uname; } catch { return false; } };
-try { const o = JSON.parse(localStorage.getItem('h2f-v2') || 'null'); if (o && Array.isArray(o.facts)) st = {facts:o.facts.filter(f => FACTS.some(x => x[0] === f)), ver:o.ver || {}, listen:o.listen || {}, me:o.me || {}}; } catch {}
+try { const o = JSON.parse(localStorage.getItem('h2f-v2') || 'null'); if (o && Array.isArray(o.facts)) st = {facts:o.facts.filter(f => FACTS.some(x => x[0] === f)), ver:o.ver || {}, listen:o.listen || {}, me:o.me || {}, hist: Array.isArray(o.hist) ? o.hist : [], seaV: o.seaV && typeof o.seaV === 'object' ? o.seaV : {}, revV: o.revV && typeof o.revV === 'object' ? o.revV : {}, revSeen: o.revSeen && typeof o.revSeen === 'object' ? o.revSeen : {}}; } catch {}
 if (st.facts.length || Object.keys(st.ver).length) $('back').textContent = 'Welcome back';
 const save = () => { try { localStorage.setItem('h2f-v2', JSON.stringify(st)); } catch {} stateSoon(); };
 let stT = null;
-const stateSoon = () => { if (!WEB() || !DB || !MYID || !st.me.uname) return; clearTimeout(stT); const uid = MYID; stT = setTimeout(() => { if (!st.me.uname || MYID !== uid) return; const {photoLocal, ...me} = st.me; DB.doc('data/users/' + uid + '/state').set({facts: st.facts, listen: st.listen, ver: st.ver, me, updated: Date.now()}).catch(() => {}); }, 2000); };
+const stateSoon = () => { if (!WEB() || !DB || !MYID || !st.me.uname) return; clearTimeout(stT); const uid = MYID; stT = setTimeout(() => { if (!st.me.uname || MYID !== uid) return; const {photoLocal, ...me} = st.me; DB.doc('data/users/' + uid + '/state').set({facts: st.facts, listen: st.listen, ver: st.ver, me, hist: (st.hist || []).slice(-800), seaV: st.seaV || {}, revV: st.revV || {}, revSeen: st.revSeen || {}, updated: Date.now()}).catch(() => {}); }, 2000); };
 const labelOf = id => st.ver[id]?.skill || POOL.find(x => x.id === id)?.label || id;
 const proven = () => Object.keys(st.ver);
 const mindDone = () => MIND.filter(m => (st.listen[m.id] || 0) >= PLAYS).length;
-const totalNow = () => 5 + st.facts.length * 5 + proven().length * 5 + mindDone() * MIND_V;
+const sumV = o => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+const totalNow = () => 5 + st.facts.length * 5 + proven().length * 5 + mindDone() * MIND_V + sumV(st.seaV) + sumV(st.revV);
+// ---- value history: lines are only ever added, never removed ----
+const REF = () => 'H2F-' + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join('');
+const histInit = () => {
+ if (!Array.isArray(st.hist)) st.hist = [];
+ ['seaV', 'revV', 'revSeen'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+ if (st.hist.length) return;
+ const t = totalNow(), now = Date.now();
+ st.hist.push({id: REF(), d: now, dv: 5, k: 'start', t: 'Starting value', x: 'You’re already valuable, just for being human.', tot: 5});
+ if (t > 5) st.hist.push({id: REF(), d: now + 1, dv: t - 5, k: 'open', t: 'Value earned before history started', x: 'Quick facts, proven skills and Mind Rewire listens from before this history began.', tot: t});
+};
+const logV = (dv, k, t, x, extra = {}) => {
+ histInit();
+ st.hist.push({id: REF(), d: Date.now(), dv: Math.round(dv), k, t: String(t).slice(0, 80), x: String(x || '').slice(0, 240), tot: totalNow(), ...extra});
+ if (st.hist.length > 1500) st.hist = st.hist.slice(-1500);
+ save(); drawHist();
+};
+histInit();
 const myList = () => [...st.facts.map(f => FACTS.find(x => x[0] === f)[1]), ...proven().map(id => '✓ ' + labelOf(id))];
 
 // ---- static lists ----
@@ -1017,7 +1091,7 @@ $('pVid').addEventListener('ended', e => {
  watched = 0; lastT = 0;
  const before = st.listen[id] || 0; if (before >= PLAYS) { toast('You’ve already earned the value for this one. Play it whenever you need it.'); return; }
  st.listen[id] = before + 1; save();
- if (st.listen[id] >= PLAYS) { draw(`+${MIND_V} ${VS} for listening 7 times to “${esc(MIND.find(m => m.id === id)?.t || '')}”`); toast(`Seven listens. It’s part of you now. +${MIND_V} value.`); }
+ if (st.listen[id] >= PLAYS) { logV(MIND_V, 'mind', 'Mind Rewire: ' + (MIND.find(m => m.id === id)?.t || 'video'), 'Listened 7 full times without skipping.'); draw(`+${MIND_V} ${VS} for listening 7 times to “${esc(MIND.find(m => m.id === id)?.t || '')}”`); toast(`Seven listens. It’s part of you now. +${MIND_V} value.`); }
  else { drawMind(); toast(`Listen ${st.listen[id]} of ${PLAYS} done. Play it again.`); }
 });
 const openLbVideo = async src => { $('pVid').dataset.m = ''; $('pImg').hidden = true; $('pVid').hidden = false; $('player').hidden = false; toast('Loading video…'); try { $('pVid').src = await loadVideo(src, p => { $('toast').textContent = `Loading video… ${p}%`; }); $('toast').hidden = true; $('pVid').play().catch(() => {}); } catch { toast('This video couldn’t load. Check your connection and try again.'); } };
@@ -1060,6 +1134,60 @@ const drawLv = (total, k) => {
  $('lv').innerHTML = cells.map((c, j) => `<div class="${c.idx === k ? 'on' : c.idx < k ? 'past' : ''}"><b>${hi > 1000 && j === 0 ? '✓ Earlier' : L[c.idx].n}</b><small>${hi === 1000 ? fmtN(c.lo) + '–' + fmtN(c.top) : j === 0 ? 'Below ' + kfmt(f) : kfmt(c.lo) + '+'}</small></div>`).join('');
 };
 let lastLv = -1, lastHi = 0;
+const hWhen = d => { const x = new Date(d); return x.toLocaleDateString('en-GB', {day:'numeric', month:'short'}) + ', ' + x.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}); };
+const hDay = d => { const x = new Date(d), t = new Date(); const y = new Date(t); y.setDate(t.getDate() - 1); return x.toDateString() === t.toDateString() ? 'Today' : x.toDateString() === y.toDateString() ? 'Yesterday' : x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'}); };
+const dvTxt = v => (v > 0 ? '+' : v < 0 ? '−' : '+') + Math.abs(v);
+const hRow = e => `<button type="button" class="hrow${e.gone ? ' gone' : ''}" ${e.gone ? 'disabled aria-disabled="true"' : `data-hr="${esc(e.id)}"`}><span class="t"><b>${esc(e.t)}</b><span>${e.gone ? 'Post deleted · ' : ''}${hWhen(e.d)}</span></span><span class="dv ${e.dv > 0 ? 'up' : e.dv < 0 ? 'dn' : 'zero'}">${dvTxt(e.dv)}</span></button>`;
+const drawHist = () => {
+ const list = (st.hist || []).slice().reverse();
+ if ($('hHistL')) $('hHistL').innerHTML = list.slice(0, 3).map(hRow).join('') || '<p class="hint">Nothing yet.</p>';
+ if ($('histL') && !$('sub-history').hidden) { let day = ''; $('histL').innerHTML = list.map(e => { const dd = hDay(e.d), head = dd !== day ? `<p class="hday">${dd}</p>` : ''; day = dd; return head + hRow(e); }).join(''); }
+};
+const KIND = {start:'Starting value', open:'Earlier value', fact:'Quick fact', skill:'Proven skill', mind:'Mind Rewire', sea:'Proof of work', del:'Post deleted', removed:'Post removed', review:'Customer review', reset:'Restart'};
+let rcCur = null;
+const openRcpt = id => {
+ const e = (st.hist || []).find(x => x.id === id); if (!e || e.gone) return; rcCur = e;
+ const before = (Number(e.tot) || 0) - (Number(e.dv) || 0);
+ const logo = `<img class="rlogo lg-d" src="logo-h.png" alt="how2fish"><img class="rlogo lg-l" src="logo-light.png" alt="how2fish">`;
+ $('rcBody').innerHTML = `<div class="rc">${logo}
+  <div class="amt dv ${e.dv > 0 ? 'up' : e.dv < 0 ? 'dn' : 'zero'}">${dvTxt(e.dv)} <span class="vs" role="img" aria-label="value"></span></div>
+  <span class="ok${e.dv < 0 ? ' no' : ''}">${e.dv < 0 ? 'Value taken back' : e.dv === 0 ? 'Recorded, no value added' : 'Value added'}</span>
+  <b style="text-align:center;font-size:16px">${esc(e.t)}</b>
+  ${e.x ? `<p class="hint" style="text-align:center;margin:0">${esc(e.x)}</p>` : ''}
+  ${e.th && okIdP(e.th) ? `<img class="th" src="${BLOB(e.th)}" alt="">` : ''}
+  <dl><dt>Type</dt><dd>${esc(KIND[e.k] || 'Value')}</dd>${e.sk ? `<dt>Skill</dt><dd>${esc(e.sk)}</dd>` : ''}<dt>Date</dt><dd>${new Date(e.d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'long', year:'numeric'})}</dd><dt>Time</dt><dd>${new Date(e.d).toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true})}</dd><dt>Value before</dt><dd>${fmtN(before)}</dd><dt>Value after</dt><dd>${fmtN(e.tot)}</dd>${st.me.uname ? `<dt>Account</dt><dd>@${esc(st.me.uname)}</dd>` : ''}<dt>Reference</dt><dd>${esc(e.id)}</dd></dl>
+ </div>`;
+ $('rcpt').hidden = false;
+};
+const rcLoad = src => new Promise(r => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+const rcDownload = async () => {
+ const e = rcCur; if (!e) return;
+ const W = 1080, c = document.createElement('canvas'), x = c.getContext('2d');
+ const th = e.th && okIdP(e.th) ? await rcLoad(BLOB(e.th)) : null;
+ const H = th ? 1720 : 1380; c.width = W; c.height = H;
+ x.fillStyle = '#111111'; x.fillRect(0, 0, W, H);
+ x.fillStyle = '#1B1B1B'; x.beginPath(); x.roundRect(60, 60, W - 120, H - 120, 48); x.fill();
+ const lg = await rcLoad('logo-h.png'); if (lg) { const h = 90, w = lg.width * h / lg.height; x.drawImage(lg, (W - w) / 2, 120, w, h); }
+ const col = e.dv > 0 ? '#9AEC26' : e.dv < 0 ? '#ff7a6b' : '#84817D';
+ x.textAlign = 'center'; x.fillStyle = col; x.font = '800 130px Outfit, sans-serif'; x.fillText(dvTxt(e.dv), W / 2, 370);
+ x.fillStyle = '#F5F5F3'; x.font = '700 46px Outfit, sans-serif'; x.fillText(String(e.t).slice(0, 40), W / 2, 460);
+ x.fillStyle = '#84817D'; x.font = '500 32px sans-serif';
+ const words = String(e.x || '').split(' '); let line = '', y = 520; for (const w of words) { if (x.measureText(line + w).width > W - 260) { x.fillText(line.trim(), W / 2, y); y += 44; line = ''; } line += w + ' '; if (y > 620) break; } if (line && y <= 620) x.fillText(line.trim(), W / 2, y);
+ let top = 680;
+ if (th) { const bw = W - 240, bh = 320, s = Math.max(bw / th.width, bh / th.height), sw = bw / s, sh = bh / s; x.save(); x.beginPath(); x.roundRect(120, top, bw, bh, 28); x.clip(); x.drawImage(th, (th.width - sw) / 2, (th.height - sh) / 2, sw, sh, 120, top, bw, bh); x.restore(); top += 360; }
+ const rows = [['Type', KIND[e.k] || 'Value'], ...(e.sk ? [['Skill', e.sk]] : []), ['Date', new Date(e.d).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})], ['Time', new Date(e.d).toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true})], ['Value before', fmtN((Number(e.tot) || 0) - (Number(e.dv) || 0))], ['Value after', fmtN(e.tot)], ...(st.me.uname ? [['Account', '@' + st.me.uname]] : []), ['Reference', e.id]];
+ x.font = '500 34px sans-serif';
+ rows.forEach(([a, b], i) => { const yy = top + i * 62; x.textAlign = 'left'; x.fillStyle = '#84817D'; x.fillText(a, 130, yy); x.textAlign = 'right'; x.fillStyle = '#F5F5F3'; x.fillText(String(b).slice(0, 30), W - 130, yy); });
+ x.textAlign = 'center'; x.fillStyle = '#9AEC26'; x.font = '700 32px Outfit, sans-serif'; x.fillText('Fish don’t follow hooks. They follow bait.', W / 2, H - 110);
+ const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+ const name = 'how2fish-receipt-' + e.id + '.png';
+ try { if (DL) { await DL.save({filename: name, data: blob}); toast('Receipt downloaded.'); return; } } catch {}
+ const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Receipt downloaded.');
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-hr]'); if (b) openRcpt(b.dataset.hr); });
+$('rcX').addEventListener('click', () => { $('rcpt').hidden = true; });
+$('rcpt').addEventListener('click', e => { if (e.target === $('rcpt')) $('rcpt').hidden = true; });
+$('rcDl').addEventListener('click', () => rcDownload().catch(() => toast('The receipt couldn’t be downloaded. Try again.')));
 const draw = last => {
  const total = totalNow(), k = lvIdx(total), next = L[k+1], fmt = hideVal ? '••••' : total.toLocaleString('en-NG');
  drawEye();
@@ -1084,7 +1212,7 @@ const draw = last => {
  $('mineWrap').hidden = !mine.length; $('mine').innerHTML = mine.map(id => `<span>✓ ${esc(labelOf(id))}</span>`).join('');
  $('allMine').innerHTML = mine.map(id => { const it = POOL.find(x => x.id === id) || st.ver[id].it || {id, p:labelOf(id), label:labelOf(id), mode:'quiz'}; return testRow(it, ''); }).join('');
  $('noMine').hidden = !!mine.length;
- drawPicks(); drawMe(); drawStart(); drawMind(); save(); cardDirty = true;
+ drawPicks(); drawMe(); drawStart(); drawMind(); drawHist(); save(); cardDirty = true;
  if (DBREADY()) syncSoon();
 };
 document.querySelectorAll('input[type=password]').forEach(inp => {
@@ -1141,6 +1269,7 @@ $('facts').addEventListener('click', e => {
  if (needAcct()) return;
  const id = c.dataset.f, on = !st.facts.includes(id);
  st.facts = on ? [...st.facts, id] : st.facts.filter(f => f !== id);
+ logV(on ? 5 : -5, 'fact', on ? 'Quick fact ticked' : 'Quick fact removed', FACTS.find(x => x[0] === id)[1]);
  drawStart(); draw(on ? `+5 ${VS} for “${esc(FACTS.find(x => x[0] === id)[1])}”` : '');
 });
 // ---- dialog ----
@@ -1161,8 +1290,8 @@ $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) dlgCb?.(fal
 $('dPw').addEventListener('keydown', e => { if (e.key === 'Enter') dlgCb?.(true); });
 
 $('reset').addEventListener('click', async () => {
- if (!await dialog({title:'Start your value again?', text:'Are you sure you want to start your value again? Your quick facts and proven skills will be removed and your value reading goes back to 5. This can’t be undone.', ok:'Yes, start again', danger:true})) return;
- st = {facts:[], ver:{}, listen:{}, me:st.me}; $('back').textContent = ''; draw(''); toast('Your value reading starts again from 5.');
+ if (!await dialog({title:'Start your value again?', text:'Your quick facts, proven skills and Sea value will be removed and your value reading goes back to 5. Your value history stays, with a line showing you started again.', ok:'Yes, start again', danger:true})) return;
+ const was = totalNow(); st = {facts:[], ver:{}, listen:{}, me:st.me, hist: st.hist, seaV:{}, revV:{}, revSeen: st.revSeen || {}}; logV(5 - was, 'reset', 'Restarted value reading', 'You chose to start your value again from 5.'); $('back').textContent = ''; draw(''); toast('Your value reading starts again from 5.');
 });
 $('useVal').addEventListener('click', () => { const list = myList(); if (!list.length) return; $('skills').value = `Value reading ${totalNow()}/${fmtN(tierMax(totalNow()))}: ` + list.join(', '); });
 document.addEventListener('click', e => { const a = e.target.closest('[data-service]'); if (!a) return; const v = a.dataset.service; if (![...$('service').options].some(o => o.value === v)) { const o = document.createElement('option'); o.textContent = v; $('service').append(o); } $('service').value = v; });
@@ -1223,8 +1352,9 @@ $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSh
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 const pass = (fb, score) => {
  const media = lastMedia; lastMedia = null;
- const old = st.ver[cur.id] || {};
+ const old = st.ver[cur.id] || {}, had = !!st.ver[cur.id];
  st.ver[cur.id] = {d: Date.now(), skill: cur.label, mode: cur.mode, score: Math.round(Number(score) || 0), media: old.media || [], ...(POOL.includes(cur) ? {} : {it: cur}), ...(media?.type === 'text' ? {text: media.text.slice(0, 600)} : {})};
+ if (!had) logV(5, 'skill', 'Proven skill: ' + cur.label, (MODEHOW[cur.mode] || 'AI-checked') + ' · score ' + Math.round(Number(score) || 0) + '/10', {sk: cur.label});
  draw(`+5 ${VS} for “${esc(cur.label)}”, proven`);
  let extra = '';
  if (media?.blobs?.length) extra = (st.me.uname && ASSETS) ? ' Saving your proof to your profile…' : ' Make a public profile in Me so people can see this proof.';
@@ -1521,9 +1651,9 @@ const renderSearch = () => {
  const cs = COURSES.filter(c => !words.length || words.some(w => `${c.t} ${c.tags}`.toLowerCase().includes(stem(w))));
  $('sCourses').innerHTML = cs.slice(0, cMax).map(c => `<a class="crow" href="#me/start" data-service="Course: ${esc(c.t)}"><span class="th" style="background:${c.c || '#9AEC26'}">${svg(ICON[c.i] || ICON.book, 22)}</span><span class="tx"><b>${esc(c.t)}</b><span>${Number(c.n) || 0} lessons · ${esc(c.price)} · ${c.open ? 'open now' : 'coming soon'}</span></span><em>+${c.v} ${VS}</em></a>`).join('') || '<p class="empty2">No courses on that yet.</p>';
  if (cs.length > cMax) $('sCourses').innerHTML += `<button type="button" class="link" data-see="courses" style="justify-self:start">See all ${cs.length} courses</button>`;
- const sea = words.length ? SEA.filter(x => whoOf(x.uid) && words.some(w => w.length >= 2 && (`${x.tags.join(' ')} ${x.cap}`.toLowerCase().includes(stem(w))))) : [];
+ const sea = words.length ? SEA.filter(x => whoOf(x.uid) && words.some(w => w.length >= 2 && (`${x.tags.join(' ')} ${x.cap} ${x.skill} ${x.did}`.toLowerCase().includes(stem(w))))) : [];
  $('sSeaWrap').hidden = !sea.length || sMode === 'courses'; $('sSeaN').textContent = sea.length ? `${sea.length} video${sea.length === 1 ? '' : 's'}` : '';
- $('sSea').innerHTML = sea.slice(0, 30).map(x => `<button type="button" data-lb="video" data-src="${BLOB(x.video)}"><video preload="metadata" muted playsinline src="${BLOB(x.video)}#t=0.5"></video><span class="pl">${svg(ICON.play, 18)}</span><span class="lab">@${esc(whoOf(x.uid).uname)} · #${esc(x.tags[0] || '')}</span></button>`).join('');
+ $('sSea').innerHTML = sea.slice(0, 30).map(x => { const lab = `@${esc(whoOf(x.uid).uname)} · ${x.skill ? esc(x.skill) : '#' + esc(x.tags[0] || '')}${x.pf ? ' ✓' : ''}`; return x.video ? `<button type="button" data-lb="video" data-src="${BLOB(x.video)}"><video preload="metadata" muted playsinline src="${BLOB(x.video)}#t=0.5"></video><span class="pl">${svg(ICON.play, 18)}</span><span class="lab">${lab}</span></button>` : `<button type="button" data-lb="image" data-src="${BLOB(x.photos[0])}"><img loading="lazy" src="${BLOB(x.photos[0])}" alt=""><span class="lab">${lab}</span></button>`; }).join('');
  const pv = words.length ? localMatch(raw).slice(0, 3) : [];
  $('sProve').innerHTML = pv.map(it => testRow(it, '')).join('');
  $('sPeopleWrap').hidden = sMode === 'courses'; $('sCoursesWrap').hidden = sMode === 'people'; $('sProveWrap').hidden = !pv.length || sMode !== 'all';
@@ -1538,9 +1668,9 @@ $('sseg').addEventListener('click', e => { const b = e.target.closest('[data-s]'
 let pvUid = '', pvTab = 'proofs';
 const mediaUrl = m => BLOB(m.id);
 const reachHtml = (p, mine, first) => {
- const c = p.contact && typeof p.contact === 'object' ? p.contact : {}, b = [];
+ const c = p.contact && typeof p.contact === 'object' ? p.contact : {}, b = [], hire = mine ? '' : ` data-hire="${esc(p.uid)}"`;
  const ph = typeof c.phone === 'string' && /^\+?\d{7,15}$/.test(c.phone) ? c.phone : '';
- const ic = (cls, href, label, path, blank = true) => `<a class="si ${cls}" href="${href}" aria-label="${label}" title="${label}"${blank ? ' target="_blank" rel="noopener"' : ''}>${svg(path, 22)}</a>`;
+ const ic = (cls, href, label, path, blank = true) => `<a class="si ${cls}"${hire} href="${href}" aria-label="${label}" title="${label}"${blank ? ' target="_blank" rel="noopener"' : ''}>${svg(path, 22)}</a>`;
  const I = {
   wa:'<path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.6A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
   call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
@@ -1569,26 +1699,86 @@ const renderProfile = (box, uid, tab, top) => {
  const imgs = all.filter(m => m.type === 'image'), vids = all.filter(m => m.type === 'video');
  const mine = p.uid === MYID, first = String(p.name || p.uname).split(' ')[0];
  if (top) top.textContent = '@' + p.uname;
- const tabs = [['proofs', 'Proofs'], ['photos', 'Photos'], ['videos', 'Videos'], ['courses', 'Courses']];
- const seaP = SEA.filter(x => x.uid === p.uid);
+ const seaP = SEA.filter(x => x.uid === p.uid), revs = reviewsOf(p.uid);
+ const tabs = [['proofs', 'Proofs'], ['photos', 'Photos'], ['videos', 'Videos'], ['reviews', `Reviews${revs.length ? ' ' + revs.length : ''}`], ['courses', 'Courses']];
+ const seaPh = seaP.filter(x => !x.video).flatMap(x => x.photos.map(id => ({id, label: x.skill || 'Sea', type: 'image'})));
+ imgs.push(...seaPh);
  let body = '';
  if (tab === 'proofs') body = sk.length ? `<div class="plist">${sk.map(s => `<div class="prf"><span class="ic">${svg(ICON[s.mode] || ICON.check)}</span><span class="tx"><b>✓ ${esc(s.label)}</b><span>${esc(MODEHOW[s.mode] || 'AI-checked')} · ${s.d ? new Date(Number(s.d)).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : ''}</span>${s.text ? `<span style="display:block;margin-top:4px;color:var(--soft);font-style:italic">“${esc(s.text)}”</span>` : ''}</span><span class="sc">${Number(s.score) || 0}/10</span></div>`).join('')}</div>` : '<p class="empty2">No proven skills yet.</p>';
  if (tab === 'photos') body = imgs.length ? `<div class="grid3">${imgs.map(m => `<button type="button" data-lb="image" data-src="${mediaUrl(m)}"><img loading="lazy" src="${mediaUrl(m)}" alt="${esc(m.label)} proof"><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No photo proof yet.</p>';
- const allV = [...seaP.map(x => ({id: x.video, label: x.tags[0] ? '#' + x.tags[0] : 'Sea', type:'video'})), ...vids];
+ const allV = [...seaP.filter(x => x.video).map(x => ({id: x.video, label: x.skill || (x.tags[0] ? '#' + x.tags[0] : 'Sea'), type:'video'})), ...vids];
  if (tab === 'videos') body = allV.length ? `<div class="grid3">${allV.map(m => `<button type="button" data-lb="video" data-src="${mediaUrl(m)}"><video preload="metadata" muted playsinline src="${mediaUrl(m)}#t=0.5"></video><span class="pl">${svg(ICON.play, 18)}</span><span class="lab">${esc(m.label)}</span></button>`).join('')}</div>` : '<p class="empty2">No video proof yet.</p>';
  if (tab === 'courses') body = '<p class="empty2">No How2Fish courses finished yet. Courses are coming soon.</p>';
+ if (tab === 'reviews') body = revs.length ? `<div class="rvl">${revs.map(r => { const w = whoOf(r.from); return `<div class="r"><div class="s" aria-label="${r.rv.s} out of 5">${'★'.repeat(r.rv.s)}${'☆'.repeat(5 - r.rv.s)}</div>${r.rv.t ? `<p style="margin:6px 0">${esc(r.rv.t)}</p>` : ''}<small class="hint">${w ? '@' + esc(w.uname) : 'A How2Fish user'} · hired through How2Fish · ${new Date(r.rv.d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</small></div>`; }).join('')}</div>` : `<p class="empty2">No reviews yet. Reviews come only from people who contacted ${esc(first)} through How2Fish.</p>`;
  box.innerHTML = `<div class="pv-head"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : "")}</span><div><h2>${esc(p.name || p.uname)}</h2><div class="u">@${esc(p.uname)}</div>${p.role ? `<div class="role">${esc(p.role)}</div>` : ''}</div></div>
   <div class="pv-val"><div><small style="color:var(--grey);font-size:13px">Value reading</small><div class="n"><b>${(Number(p.value) || 0).toLocaleString('en-NG')}</b><span>/ ${fmtN(tierMax(Number(p.value) || 0))} ${VS}</span></div></div><span class="pill">${esc(p.level || 'Seed')}</span></div>
-  <div class="pv-stats"><div><b>${sk.length}</b><span>Skills proven</span></div><div><b>${imgs.length}</b><span>Photos</span></div><div><b>${vids.length + seaP.length}</b><span>Videos</span></div></div>
+  <div class="pv-stats"><div><b>${sk.length}</b><span>Skills proven</span></div><div><b>${imgs.length}</b><span>Photos</span></div><div><b>${allV.length}</b><span>Videos</span></div></div>
   ${reachHtml(p, mine, first)}
+  ${mine ? '' : reviewBox(p, first)}
   <div class="seg">${tabs.map(([k, l]) => `<button type="button" data-pt="${k}" aria-pressed="${k === tab}">${l}</button>`).join('')}</div>
   ${body}`;
 };
 let meTab = 'proofs';
 const renderPV = () => renderProfile($('pv'), pvUid, pvTab, $('pvTop'));
 const renderMe = () => { if (typeof curTab !== 'undefined' && curTab === 'me' && !$('pg-me').hidden && !$('meAcct').hidden) renderProfile($('mePv'), MYID, meTab, $('meTop')); };
-$('sSea').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b || !okSrc(b.dataset.src)) return; openLbVideo(b.dataset.src); });
+$('sSea').addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b || !okSrc(b.dataset.src)) return; if (b.dataset.lb === 'image') { $('pVid').hidden = true; $('pImg').src = b.dataset.src; $('pImg').hidden = false; $('player').hidden = false; } else openLbVideo(b.dataset.src); });
+// ---- hire through How2Fish, and reviews ----
+let HIRES = [], rvStars = 0;
+const reviewsOf = uid => HIRES.filter(h => h.to === uid && h.rv && h.rv.s >= 1).sort((a, b) => b.rv.d - a.rv.d);
+const myHires = () => HIRES.filter(h => h.from === MYID).map(({from, ...h}) => h);
+const loadHires = (docs, fromCache) => {
+ const out = [];
+ docs.forEach(d => { if (!d.exists || BLOCKED.includes(d.id)) return; const b = d.data(); (Array.isArray(b.list) ? b.list : []).slice(0, 300).forEach(h => {
+  if (!h || typeof h.to !== 'string' || !/^[\w-]{1,128}$/.test(h.to) || h.to === d.id) return;
+  const rv = h.rv && Number(h.rv.s) >= 1 && Number(h.rv.s) <= 5 ? {s: Math.round(Number(h.rv.s)), t: String(h.rv.t || '').slice(0, 200), d: Number(h.rv.d) || 0} : null;
+  out.push({from: d.id, to: h.to, d: Number(h.d) || 0, ...(rv ? {rv} : {})});
+ }); });
+ HIRES = out;
+ // a review from someone who hired me through How2Fish earns +10, once per person each 30 days
+ if (!fromCache && MYID && st.me.uname) {
+  let got = false;
+  reviewsOf(MYID).forEach(r => {
+   const key = r.from + '|' + Math.floor(r.rv.d / (30 * 864e5));
+   if (st.revSeen[key]) return; st.revSeen[key] = 1;
+   if (!st.revV) st.revV = {}; st.revV[key] = 10; got = true;
+   const w = whoOf(r.from);
+   logV(10, 'review', 'Review from ' + (w ? '@' + w.uname : 'a customer'), `${'★'.repeat(r.rv.s)} ${r.rv.t || ''}`.trim() + ' · They found you through How2Fish.');
+  });
+  if (got) { draw(''); toast('Someone who hired you left a review. +10 value.'); }
+ }
+ if (pvUid) renderPV(); renderMe();
+};
+const logHire = async uid => {
+ if (!DB || !MYID || !st.me.uname || uid === MYID) return;
+ const list = myHires();
+ if (list.some(h => h.to === uid && Date.now() - h.d < 864e5)) return;
+ try { await DB.doc('hires/' + MYID).set({list: [{to: uid, d: Date.now()}, ...list].slice(0, 300), updated: Date.now()}); } catch {}
+};
+document.addEventListener('click', e => { const a = e.target.closest('[data-hire]'); if (a) logHire(a.dataset.hire); });
+const reviewBox = (p, first) => {
+ if (!MYID || !st.me.uname) return '';
+ const mineH = HIRES.filter(h => h.from === MYID && h.to === p.uid).sort((a, b) => b.d - a.d);
+ if (!mineH.length) return '';
+ const done = mineH.find(h => h.rv && Date.now() - h.rv.d < 30 * 864e5);
+ if (done) return `<div class="box" style="margin-top:14px"><b>Your review of ${esc(first)}</b><div class="rvl" style="margin-top:8px"><div class="r"><div class="s">${'★'.repeat(done.rv.s)}${'☆'.repeat(5 - done.rv.s)}</div>${done.rv.t ? `<p style="margin:6px 0 0">${esc(done.rv.t)}</p>` : ''}</div></div></div>`;
+ const last = mineH[0];
+ if (Date.now() - last.d < 3600e3) return `<p class="hint" style="margin-top:12px">You contacted ${esc(first)} through How2Fish. After the job is done, come back here to leave a review.</p>`;
+ return `<div class="box" style="margin-top:14px" data-rvbox="${esc(p.uid)}"><b>Did ${esc(first)} do work for you?</b><p class="hint" style="margin:4px 0 10px">You contacted ${esc(first)} through How2Fish on ${new Date(last.d).toLocaleDateString('en-GB', {day:'numeric', month:'short'})}. Leave an honest review. Only do this if they really worked for you.</p><div class="stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="${n <= rvStars}">★</button>`).join('')}</div><textarea data-rvt maxlength="200" placeholder="What did they do for you? How was it?" style="min-height:70px;margin-top:8px"></textarea><p class="err" data-rverr hidden></p><button type="button" class="btn lime" data-rvsend style="margin-top:8px">Send review</button></div>`;
+};
+const sendReview = async (box, uid) => {
+ const err = t => { const e = box.querySelector('[data-rverr]'); e.textContent = t; e.hidden = false; };
+ if (rvStars < 1) return err('Tap the stars to rate the work.');
+ const t = box.querySelector('[data-rvt]').value.trim();
+ const list = myHires(), i = list.findIndex(h => h.to === uid);
+ if (i < 0) return err('You can only review someone you contacted through How2Fish.');
+ list[i] = {...list[i], rv: {s: rvStars, t: t.slice(0, 200), d: Date.now()}};
+ box.querySelector('[data-rvsend]').disabled = true;
+ try { await DB.doc('hires/' + MYID).set({list, updated: Date.now()}); rvStars = 0; toast('Thank you. Your review is on their profile.'); }
+ catch { box.querySelector('[data-rvsend]').disabled = false; err('Your review didn’t send. Try again.'); }
+};
 const profClick = e => {
+ const st1 = e.target.closest('[data-star]'); if (st1) { rvStars = +st1.dataset.star; st1.closest('.stars').querySelectorAll('[data-star]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.star <= rvStars)); return; }
+ const rs = e.target.closest('[data-rvsend]'); if (rs) { const box = rs.closest('[data-rvbox]'); sendReview(box, box.dataset.rvbox); return; }
  const own = e.currentTarget.id === 'mePv';
  const t = e.target.closest('[data-pt]'); if (t) { if (own) { meTab = t.dataset.pt; renderMe(); } else { pvTab = t.dataset.pt; renderPV(); } return; }
  const b = e.target.closest('[data-lb]'); if (!b) return;
@@ -1614,7 +1804,8 @@ $('mePv').addEventListener('click', profClick);
   renderSearch(); if (pvUid) renderPV(); renderMe(); if (curTab === 'sea') renderSea(); if (curTab === 'owner' && IS_OWNER && (owTab === 'overview' || owTab === 'users')) owDraw();
  }, () => { pLoaded = true; clearTimeout(tm); $('sNote').textContent = 'People search isn’t available right now.'; $('sNote').hidden = false; renderSearch(); });
  if (st.me.uname) syncSoon();
- DB.collection('sea').limit(1000).onSnapshot(snap => loadSea(snap.docs), () => {});
+ DB.collection('sea').limit(1000).onSnapshot(snap => loadSea(snap.docs, !!snap.metadata?.fromCache), () => {});
+ DB.collection('hires').limit(1000).onSnapshot(snap => loadHires(snap.docs, !!snap.metadata?.fromCache), () => {});
  DB.doc('content/mind').onSnapshot(snap => { if (snap.exists) applyMind(snap.data().items); }, () => {});
  DB.doc('content/courses').onSnapshot(snap => { if (snap.exists) applyCourses(snap.data().items); }, () => {});
  DB.doc('content/plans').onSnapshot(snap => { if (snap.exists) applyPlans(snap.data().items); }, () => {});
@@ -1630,10 +1821,10 @@ const restoreAcct = async () => {
  const [ps, ss] = await Promise.all([DB.doc('profiles/' + MYID).get(), DB.doc('data/users/' + MYID + '/state').get().catch(() => null)]);
  const p = ps.exists ? ps.data() : null, x = ss?.exists ? ss.data() : null;
  if (!p && !x) return false;
- if (x) st = {facts: x.facts || [], ver: x.ver || {}, listen: x.listen || {}, me: {...(x.me || {})}};
+ if (x) st = {facts: x.facts || [], ver: x.ver || {}, listen: x.listen || {}, me: {...(x.me || {})}, hist: Array.isArray(x.hist) ? x.hist : [], seaV: x.seaV || {}, revV: x.revV || {}, revSeen: x.revSeen || {}};
  else { st = {facts: [], ver: {}, listen: {}, me: {}}; (p.skills || []).forEach(k => { st.ver[k.id] = {mode: k.mode, score: k.score, d: k.d, media: k.media || [], skill: k.label, ...(k.text ? {text: k.text} : {})}; }); }
  if (p) st.me = {...st.me, name: p.name || st.me.name || '', uname: p.uname, role: p.role || '', contact: p.contact || st.me.contact || {}, ...(p.photo ? {photo: p.photo} : {})};
- st.me.hasPw = true; st.me.id = MYID; delete st.me.photoLocal; save(); lastSync = ''; draw(''); return true;
+ histInit(); st.me.hasPw = true; st.me.id = MYID; delete st.me.photoLocal; save(); lastSync = ''; draw(''); return true;
 };
 const drawWeb = () => {
  const w = WEB(), a = !!st.me.uname;
@@ -1658,7 +1849,7 @@ $('logout').addEventListener('click', async () => {
  if (!await dialog({title:'Log out?', text:'Your account stays safe. Log in again any time with your username and password.', ok:'Log out'})) return;
  clearTimeout(stT); clearTimeout(syncT);
  try { await USER.signOut(); } catch {}
- MYID = null; IS_OWNER = false; lastSync = ''; st = {facts:[], ver:{}, listen:{}, me:{}}; save(); draw(''); toast('You’re logged out.'); location.hash = '#home';
+ MYID = null; IS_OWNER = false; lastSync = ''; st = {facts:[], ver:{}, listen:{}, me:{}}; histInit(); save(); draw(''); toast('You’re logged out.'); location.hash = '#home';
 });
 
 // ---- password ----
@@ -1744,28 +1935,50 @@ const playIn = async (v, src, onProg) => { if (!v.dataset.ready) { v.src = await
 let SEA = [], seaObs = null;
 const tagOk = t => /^[a-z0-9][a-z0-9 &+.-]{0,29}$/i.test(t);
 const cleanTag = t => String(t || '').toLowerCase().replace(/^#/, '').replace(/\s+/g, ' ').trim().slice(0, 30);
-const loadSea = docs => {
+const loadSea = (docs, fromCache) => {
  const out = [];
- docs.forEach(d => { if (!d.exists || BLOCKED.includes(d.id)) return; const b = d.data(); (Array.isArray(b.posts) ? b.posts : []).slice(0, 60).forEach(p => { if (p && okIdP(p.video) && /^[\w-]{1,40}$/.test(p.id || '')) out.push({uid: d.id, id: p.id, video: p.video, cap: String(p.cap || '').slice(0, 150), tags: (Array.isArray(p.tags) ? p.tags : []).map(cleanTag).filter(tagOk).slice(0, 5), d: Number(p.d) || 0}); }); });
+ docs.forEach(d => { if (!d.exists || BLOCKED.includes(d.id)) return; const b = d.data(); (Array.isArray(b.posts) ? b.posts : []).slice(0, 200).forEach(p => {
+  if (!p || !/^[\w-]{1,40}$/.test(p.id || '')) return;
+  const photos = Array.isArray(p.photos) ? p.photos.filter(okIdP).slice(0, 10) : [];
+  if (!okIdP(p.video) && !photos.length) return;
+  out.push({uid: d.id, id: p.id, video: okIdP(p.video) ? p.video : '', photos, th: okIdP(p.th) ? p.th : '', skill: String(p.skill || '').slice(0, 40), did: String(p.did || '').slice(0, 150), used: String(p.used || '').slice(0, 100), res: String(p.res || '').slice(0, 100), cap: String(p.cap || '').slice(0, 150), tags: (Array.isArray(p.tags) ? p.tags : []).map(cleanTag).filter(tagOk).slice(0, 5), d: Number(p.d) || 0, v: Math.max(0, Math.min(20, Number(p.v) || 0)), pf: p.pf === true, lvl: p.lvl === 'finished' ? 'finished' : 'practice'});
+ }); });
  SEA = out.sort((a, b) => b.d - a.d);
+ if (!fromCache) checkRemoved(docs);
  if (curTab === 'sea') renderSea(); renderSearch(); if (pvUid) renderPV(); renderMe();
 };
 const whoOf = uid => PROFILES.find(p => p.uid === uid);
+// a post of mine that How2Fish removed takes its value back too
+const checkRemoved = docs => {
+ if (!MYID || !st.seaV) return;
+ const mine = docs.find(d => d.id === MYID); if (!mine || !mine.exists) return;
+ const posts = Array.isArray(mine.data().posts) ? mine.data().posts : [], ids = new Set(posts.map(p => p.id)), oldest = posts.length ? Math.min(...posts.map(p => Number(p.d) || 0)) : 0;
+ let changed = false;
+ Object.keys(st.seaV).forEach(pid => {
+  const h = (st.hist || []).find(e => e.pid === pid); if (ids.has(pid) || !h || Date.now() - h.d < 180000 || h.d < oldest) return;
+  const v = Number(st.seaV[pid]) || 0; delete st.seaV[pid]; (st.hist || []).forEach(e => { if (e.pid === pid) e.gone = true; });
+  if (v) logV(-v, 'removed', 'Post removed: ' + (h.sk || 'work'), 'This post was removed from the Sea, so its value was taken back.', {sk: h.sk}); changed = true;
+ });
+ if (changed) draw('');
+};
+const isToday = d => new Date(d).toDateString() === new Date().toDateString();
+const postBadge = x => x.pf ? `<span class="pbadge">✓ Proof: ${esc(x.skill || 'work')}${x.v ? ` · +${x.v}` : ''}</span>` : (x.skill ? `<span class="pbadge np">${esc(x.skill)}</span>` : '');
+const postText = x => x.did ? `<div class="cap">${esc(x.did)}</div>${x.used ? `<div class="wk">Used: ${esc(x.used)}</div>` : ''}${x.res ? `<div class="wk">Result: ${esc(x.res)}</div>` : ''}` : (x.cap ? `<div class="cap">${esc(x.cap)}</div>` : '');
 const renderSea = () => {
  const list = SEA.filter(x => whoOf(x.uid)).slice(0, 80);
  seaObs?.disconnect();
- if (!list.length) { $('seaFeed').innerHTML = `<div class="seaempty"><b style="color:var(--ink);font-size:18px">The Sea is quiet for now</b><span>${!DB ? 'The Sea works when How2Fish is open inside Claude while you’re signed in.' : 'Be the first to drop a video of what you can do.'}</span>${DB ? '<button type="button" class="btn lime" data-seapost>Post a video</button>' : ''}</div>`; return; }
+ if (!list.length) { $('seaFeed').innerHTML = `<div class="seaempty"><b style="color:var(--ink);font-size:18px">The Sea is quiet for now</b><span>${!DB ? 'The Sea works when How2Fish is open inside Claude while you’re signed in.' : 'Show real work you did with what you have, and earn value for it.'}</span>${DB ? '<button type="button" class="btn lime" data-seapost>Post a video</button>' : ''}</div>`; return; }
  $('seaFeed').innerHTML = list.map(x => { const p = whoOf(x.uid), mine = x.uid === MYID; return `<div class="sv" data-sv="${esc(x.uid)}|${esc(x.id)}">
-  <video data-src="${BLOB(x.video)}" playsinline loop muted preload="none"></video><div class="ld" hidden><div class="ring2"></div><span></span></div>
-  <button type="button" class="snd" data-snd aria-label="Turn sound on">${svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>', 20)}</button>
+  ${x.video ? `<video data-src="${BLOB(x.video)}" playsinline loop muted preload="none"></video><div class="ld" hidden><div class="ring2"></div><span></span></div>
+  <button type="button" class="snd" data-snd aria-label="Turn sound on">${svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>', 20)}</button>` : `<div class="ph">${x.photos.map(ph => `<img loading="lazy" src="${BLOB(ph)}" alt="${esc(x.skill || 'Work')} photo">`).join('')}</div>${x.photos.length > 1 ? `<span class="phn">${x.photos.length} photos · swipe</span>` : ''}`}
   ${mine || IS_OWNER ? '<button type="button" class="more" data-sdel>Delete</button>' : ''}
-  <div class="ov"><a class="who" href="#search/p/${encodeURIComponent(x.uid)}"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : '')}</span>@${esc(p.uname)} <span style="font-weight:500;opacity:.8">· value ${fmtN(Number(p.value) || 0)}</span></a>${x.cap ? `<div class="cap">${esc(x.cap)}</div>` : ''}<div class="tg">${x.tags.map(t => `<a href="#search" data-tagq="${esc(t)}">#${esc(t)}</a>`).join('')}</div></div>
+  <div class="ov"><a class="who" href="#search/p/${encodeURIComponent(x.uid)}"><span class="ava">${avaInner(p.name || p.uname, okIdP(p.photo) ? BLOB(p.photo) : '')}</span>@${esc(p.uname)} <span style="font-weight:500;opacity:.8">· value ${fmtN(Number(p.value) || 0)}</span></a>${postBadge(x)}${postText(x)}<div class="tg">${x.tags.map(t => `<a href="#search" data-tagq="${esc(t)}">#${esc(t)}</a>`).join('')}</div></div>
  </div>`; }).join('');
- seaObs = new IntersectionObserver(es => es.forEach(e => { const el = e.target, v = el.querySelector('video'); if (e.isIntersecting && e.intersectionRatio > .6) startSv(el); else { v.pause(); } }), {root: $('seaFeed'), threshold: [0, .6, 1]});
+ seaObs = new IntersectionObserver(es => es.forEach(e => { const el = e.target, v = el.querySelector('video'); if (e.isIntersecting && e.intersectionRatio > .6) startSv(el); else if (v) { v.pause(); } }), {root: $('seaFeed'), threshold: [0, .6, 1]});
  $('seaFeed').querySelectorAll('.sv').forEach(el => seaObs.observe(el));
 };
 const startSv = async el => {
- const v = el.querySelector('video'), ld = el.querySelector('.ld'); el.querySelector('.bigplay')?.remove();
+ const v = el.querySelector('video'), ld = el.querySelector('.ld'); if (!v) return; el.querySelector('.bigplay')?.remove();
  if (!v.dataset.ready) { ld.hidden = false; ld.querySelector('span').textContent = ''; }
  try { await playIn(v, v.dataset.src, p => ld.querySelector('span').textContent = p + '%'); ld.hidden = true; }
  catch (err) {
@@ -1782,8 +1995,10 @@ $('seaFeed').addEventListener('click', async e => {
  const del = e.target.closest('[data-sdel]');
  if (del) {
   const [uid, id] = del.closest('.sv').dataset.sv.split('|');
-  if (!await dialog({title:'Delete this video?', text:'It will be removed from the Sea and from the profile. This can’t be undone.', ok:'Delete video', danger:true})) return;
-  try { const ref = DB.doc('sea/' + uid), snap = await ref.get(); const posts = (snap.exists && Array.isArray(snap.data().posts) ? snap.data().posts : []); const gone = posts.find(p => p.id === id); await ref.set({posts: posts.filter(p => p.id !== id), updated: Date.now()}); if (gone && uid === MYID && ASSETS) { try { await ASSETS.delete(gone.video); } catch {} } toast('Video deleted.'); }
+  const mineDel = uid === MYID, ownV = mineDel ? Number(st.seaV?.[id]) || 0 : 0;
+  if (!await dialog({title:'Delete this post?', text:'It will be removed from the Sea and from the profile.' + (ownV ? ` The ${ownV} value you earned from it will be taken back. Your value history keeps a record.` : '') + ' This can’t be undone.', ok:'Delete post', danger:true})) return;
+  try { const ref = DB.doc('sea/' + uid), snap = await ref.get(); const posts = (snap.exists && Array.isArray(snap.data().posts) ? snap.data().posts : []); const gone = posts.find(p => p.id === id); await ref.set({posts: posts.filter(p => p.id !== id), updated: Date.now()});
+  if (mineDel) { const sk = gone?.skill || 'work'; const had = st.seaV && id in st.seaV; if (had) delete st.seaV[id]; (st.hist || []).forEach(h => { if (h.pid === id) h.gone = true; }); if (ownV) logV(-ownV, 'del', 'Post deleted: ' + sk, 'You deleted this post, so the value it earned was taken back.', {sk}); else save(); draw(''); } if (gone && uid === MYID && ASSETS) { try { await ASSETS.delete(gone.video); } catch {} } toast('Post deleted.'); }
   catch { toast('That video couldn’t be deleted. Try again.'); }
   return;
  }
@@ -1792,17 +2007,25 @@ $('seaFeed').addEventListener('click', async e => {
 });
 document.addEventListener('click', e => { const t = e.target.closest('[data-tagq]'); if (!t) return; e.preventDefault(); $('sq').value = t.dataset.tagq; location.hash = '#search'; setTimeout(renderSearch, 0); });
 
-// posting
-let psFileB = null, psFrames = [], psSel = [], psReady = null, psTick = null;
-let psPrepping = false, psPosting = false;
+// posting: "Show your work"
+let psFileB = null, psPhotos = [], psFrames = [], psSel = [], psReady = null, psTick = null, psKind = '';
+let psPrepping = false, psPosting = false, psDone = false;
 const psBusy = () => psPrepping || psPosting;
 const setBar = (pct, txt) => { const w = Math.max(2, Math.min(100, pct)) + '%'; $('psBarW').hidden = false; $('psBar').style.width = w; $('psBarT').textContent = txt; $('upBar').style.width = w; $('upT').textContent = txt.replace(/ Keep this screen open\./, ''); $('psMin').hidden = !psBusy(); };
 const minimizePost = () => { $('psPrev').pause(); $('postSheet').hidden = true; $('upPill').hidden = false; };
 const restorePost = () => { $('upPill').hidden = true; $('postSheet').hidden = false; };
 $('psMin').addEventListener('click', minimizePost);
 $('upPill').addEventListener('click', restorePost);
-const psReset = () => { clearInterval(psTick); $('psBarW').hidden = true; $('psBar').style.width = '0'; psReady = null; $('psPrep').hidden = true; psFileB = null; psFrames = []; psSel = []; $('psFile').value = ''; $('psPrev').hidden = true; $('psPrev').removeAttribute('src'); $('psCapW').hidden = true; $('psTagW').hidden = true; $('psGo').hidden = true; $('psCap').value = ''; $('psTags').innerHTML = ''; $('psStat').textContent = ''; $('psPick').hidden = false; };
-const openPost = () => { if (psBusy() || !$('upPill').hidden) { restorePost(); return; } if (needAcct()) return; if (!DB || !ASSETS) return toast('Posting works when How2Fish is open inside Claude while you’re signed in.'); psReset(); $('postSheet').hidden = false; };
+const COMMON_SK = ['Baking', 'Hair braiding', 'Marketing', 'Sales', 'Tailoring', 'Makeup', 'Cooking', 'Photography', 'Video editing', 'Graphic design', 'Phone repair', 'Carpentry', 'Barbing', 'Content creation', 'Cleaning', 'Event decoration'];
+const drawSkillList = () => { const mine = proven().map(labelOf), used = SEA.filter(x => x.uid === MYID && x.skill).map(x => x.skill); $('psSkills').innerHTML = [...new Set([...mine, ...used, ...COMMON_SK])].map(k => `<option value="${esc(k)}">`).join(''); };
+const psReset = () => {
+ clearInterval(psTick); $('psBarW').hidden = true; $('psBar').style.width = '0'; psReady = null; $('psPrep').hidden = true;
+ psFileB = null; psPhotos = []; psFrames = []; psSel = []; psKind = ''; psDone = false; $('psFile').value = '';
+ $('psPrev').hidden = true; $('psPrev').removeAttribute('src'); $('psPh').hidden = true; $('psPh').innerHTML = '';
+ $('psQ').hidden = true; $('psTagW').hidden = true; $('psGo').hidden = true; $('psPick').hidden = false; $('psStat').textContent = '';
+ ['psDid', 'psUsed', 'psRes', 'psSkill'].forEach(k => $(k).value = ''); drawSkillList();
+};
+const openPost = () => { if (psBusy() || !$('upPill').hidden) { restorePost(); return; } if (needAcct()) return; if (!DB || !ASSETS) return toast(WEB() ? 'Posting can’t reach How2Fish right now. Check your internet.' : 'Posting works when How2Fish is open inside Claude while you’re signed in.'); psReset(); $('postSheet').hidden = false; };
 $('seaAdd').addEventListener('click', openPost);
 $('psClose').addEventListener('click', () => { if (psBusy()) { minimizePost(); toast('Still working on your post. Tap the bar at the bottom to see it.'); return; } $('psPrev').pause(); $('postSheet').hidden = true; $('upPill').hidden = true; });
 const framesOf = file => new Promise(async res => {
@@ -1830,67 +2053,137 @@ const framesOf = file => new Promise(async res => {
  }
  done(dur);
 });
+const shrinkImg = (file, max) => new Promise(res => {
+ const u = URL.createObjectURL(file), im = new Image();
+ im.onload = () => { const sc = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b), 'image/jpeg', .85); };
+ im.onerror = () => { URL.revokeObjectURL(u); res(null); }; im.src = u;
+});
 const drawTags = sugg => { const all = [...new Set([...psSel, ...sugg])]; $('psTags').innerHTML = all.map(t => `<button type="button" data-ptag="${esc(t)}" aria-pressed="${psSel.includes(t)}">#${esc(t)}</button>`).join(''); };
 let psSugg = [];
 $('psTags').addEventListener('click', e => { const b = e.target.closest('[data-ptag]'); if (!b) return; const t = b.dataset.ptag; if (psSel.includes(t)) psSel = psSel.filter(x => x !== t); else if (psSel.length < 5) psSel.push(t); else toast('You can pick up to 5 tags.'); drawTags(psSugg); });
 const addOwn = () => { const t = cleanTag($('psOwn').value); if (!t) return; if (!tagOk(t)) return toast('Tags can only use letters, numbers and spaces.'); if (psSel.length >= 5) return toast('You can pick up to 5 tags.'); if (!psSel.includes(t)) psSel.push(t); if (!psSugg.includes(t)) psSugg.unshift(t); $('psOwn').value = ''; drawTags(psSugg); };
 $('psOwnAdd').addEventListener('click', addOwn);
 $('psOwn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOwn(); } });
+let tagT = null;
+const psShowQ = () => { $('psQ').hidden = false; $('psTagW').hidden = false; $('psGo').hidden = false; $('psPick').hidden = true; psSugg = []; drawTags([]); $('psStat').textContent = SAMPLE ? 'Finding tags for your work…' : ''; if (SAMPLE) suggestTags(); };
 $('psFile').addEventListener('change', async () => {
- const f = $('psFile').files[0]; if (!f) return;
- // start getting the video ready straight away, while the person tags it
- psPrepping = true;
- psReady = prepVideo(f, t => { const m = t.match(/(\d+)%/); setBar(m ? +m[1] * .5 : 5, t.replace(/ Keep this screen open\./, '') + ' Keep this screen open.'); }).then(b => { psPrepping = false; setBar(50, '✓ Your video is ready. Tap Post when you’re done tagging.'); if (!$('upPill').hidden && !psPosting) $('upT').textContent = '✓ Video ready. Tap here to finish your post.'; return b; }, err => { psPrepping = false; $('upT').textContent = 'Your video couldn’t be prepared. Tap to see why.'; $('psPrep').hidden = false; $('psPrep').textContent = err.message; $('psBarW').hidden = true; throw err; });
+ const fs = [...$('psFile').files]; if (!fs.length) return;
+ const vids = fs.filter(f => /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name)), pics = fs.filter(f => /^image\//.test(f.type));
+ if (vids.length && pics.length) { $('psStat').textContent = 'Post either one video or some photos, not both at once.'; return; }
+ if (vids.length > 1) { $('psStat').textContent = 'Pick one video at a time.'; return; }
+ if (pics.length) {
+  if (pics.length > 10) { $('psStat').textContent = 'You can post up to 10 photos at once. Pick fewer.'; return; }
+  $('psStat').textContent = 'Getting your photos ready…';
+  const big = [], small = [];
+  for (const f of pics) { const b = await shrinkImg(f, 1600), t = await shrinkImg(f, 512); if (b && t) { big.push(b); small.push(t); } }
+  if (!big.length) { $('psStat').textContent = 'Those photos couldn’t be opened on this phone. Try other photos.'; return; }
+  psKind = 'photos'; psPhotos = big; psFrames = small;
+  $('psPh').innerHTML = big.map(b => `<img src="${URL.createObjectURL(b)}" alt="">`).join(''); $('psPh').hidden = false;
+  psShowQ(); return;
+ }
+ const f = vids[0];
+ psKind = 'video'; psPrepping = true;
+ // start getting the video ready straight away, while the person answers the questions
+ psReady = prepVideo(f, t => { const m = t.match(/(\d+)%/); setBar(m ? +m[1] * .5 : 5, t.replace(/ Keep this screen open\./, '') + ' Keep this screen open.'); }).then(b => { psPrepping = false; setBar(50, '✓ Your video is ready. Answer the questions, then tap Post my work.'); return b; }, e => { psPrepping = false; throw e; });
  psReady.catch(() => {});
  $('psStat').textContent = 'Looking at your video…';
  const {frames, dur} = await framesOf(f);
- if (!dur && !frames.length) { $('psStat').textContent = 'That video couldn’t be opened on this phone. Try another video, or record a new one.'; return; }
- if (dur > 180) { $('psStat').textContent = 'Sea videos can be up to 3 minutes. Trim it and try again.'; return; }
- psFileB = f; psFrames = frames; $('psPrev').src = URL.createObjectURL(f); $('psPrev').hidden = false; $('psPick').hidden = true;
- $('psCapW').hidden = false; $('psTagW').hidden = false; $('psGo').hidden = false;
- psSugg = []; drawTags([]); $('psStat').textContent = SAMPLE ? 'Finding tags for your video…' : '';
- if (SAMPLE) suggestTags();
+ if (!dur && !frames.length) { $('psStat').textContent = 'That video couldn’t be opened on this phone. Try another video, or record a new one.'; psKind = ''; return; }
+ if (dur > 180) { $('psStat').textContent = 'Sea videos can be up to 3 minutes. Trim it and try again.'; psKind = ''; return; }
+ psFileB = f; psFrames = frames; $('psPrev').src = URL.createObjectURL(f); $('psPrev').hidden = false;
+ psShowQ();
 });
-let tagT = null;
-$('psCap').addEventListener('input', () => { clearTimeout(tagT); if (SAMPLE && psFileB) tagT = setTimeout(suggestTags, 1200); });
+$('psDid').addEventListener('input', () => { clearTimeout(tagT); if (SAMPLE && psKind) tagT = setTimeout(suggestTags, 1200); });
+const q = v => String(v || '').trim().replace(/"/g, '\'');
 const suggestTags = async () => {
  let r = null;
- try { r = await SAMPLE.json(`Suggest 8 short tags (1 to 3 words each, lowercase) for this video on How2Fish, a Nigerian platform where people show their skills and work. Tags should name the field, skill or topic, like "dance", "content creation", "drawing", "architecture", "engineering", "baking", "hair braiding", "comedy skit". Caption: "${$('psCap').value.trim().replace(/"/g, '\'')}". Never suggest sensitive tags: nothing about religion, ethnicity or tribe, politics, health, sexuality, or real people's names. Return JSON only: {"tags":["..."]}`, {images: psFrames.slice(0, 3), modelTier:'default'}); } catch {}
+ try { r = await SAMPLE.json(`Suggest 8 short tags (1 to 3 words each, lowercase) for this post on How2Fish, a Nigerian platform where people show proof of real work done with their skills. Tags should name the field, skill or topic, like "baking", "hair braiding", "street marketing", "tailoring", "phone repair", "content creation". Skill: "${q($('psSkill').value)}". What they did: "${q($('psDid').value)}". Never suggest tags about religion, ethnicity, tribe, politics, health or sexuality. Return JSON only: {"tags": ["..."]}`, {images: psFrames.slice(0, 3), modelTier:'default'}); } catch {}
  psSugg = (r && Array.isArray(r.tags) ? r.tags : []).map(cleanTag).filter(tagOk).slice(0, 10);
- drawTags(psSugg); $('psStat').textContent = psSugg.length ? 'Tap the tags that fit, or add your own.' : 'Add your own tags below.';
+ drawTags(psSugg); if (!psPosting && !psDone) $('psStat').textContent = psSugg.length ? 'Tap the tags that fit, or add your own.' : 'Add your own tags below.';
+};
+const thBlob = async id => { try { const r = await fetch(BLOB(id)); return r.ok ? await r.blob() : null; } catch { return null; } };
+// how much value a post earns, following the How2Fish rules
+const postValue = (r, skill, posts, earlier) => {
+ const same = s => String(s || '').trim().toLowerCase() === skill.trim().toLowerCase();
+ if (r.proof !== true) return {v: 0, why: `This doesn’t look like proof of work in ${skill}, so it earns no value. It’s still in the Sea.`};
+ if (r.recut === true) return {v: 0, why: 'This looks like the same video or photos as an earlier post, so it earns no value.'};
+ const ref = Number(r.same) >= 1 ? earlier[Number(r.same) - 1] : null;
+ const g = ref && isToday(ref.d) ? (ref.g || ref.id) : '';
+ const today = posts.filter(p => isToday(p.d) && Number(p.v) > 0);
+ if (g && today.filter(p => (p.g || p.id) === g).length >= 3) return {v: 0, g, why: 'You’ve already earned from this same work 3 times today. Post different work to earn more.'};
+ if (today.length >= 10) return {v: 0, g, why: 'You’ve earned from 10 posts today, the daily most. Post again tomorrow.'};
+ let v = r.level === 'finished' ? 5 : 2;
+ const parts = [r.level === 'finished' ? 'finished work +5' : 'practice +2'];
+ const earned = posts.some(p => same(p.skill) && Number(p.v) > 0);
+ if (!earned && !ref) { v += 3; parts.push('first proof in a new skill +3'); }
+ if (earned && r.better === true) { v += 2; parts.push('better than your earlier work +2'); }
+ return {v, g, why: parts.join(', ')};
 };
 $('psGo').addEventListener('click', async () => {
- if (!psFileB) return;
- if (!psSel.length) { $('psStat').textContent = 'Pick at least one tag so people can find your video.'; return; }
+ if (!psKind) return;
+ const skill = $('psSkill').value.trim().replace(/\s+/g, ' ').slice(0, 40), did = $('psDid').value.trim();
+ if (!skill) { $('psStat').textContent = 'Type which skill this is, so it’s counted in the right place.'; $('psSkill').focus(); return; }
+ if (did.length < 8) { $('psStat').textContent = 'Say what you did, in a few words. It helps people trust your work.'; $('psDid').focus(); return; }
+ if (!psSel.length) { $('psStat').textContent = 'Pick at least one tag so people can find your work.'; return; }
  if (!SAMPLE) { $('psStat').textContent = 'Posting needs the How2Fish AI check, which can’t be reached right now.'; return; }
- if (!psFrames.length) { $('psStat').textContent = 'We couldn’t read pictures from this video to check it. Try another video, or record a new one.'; return; }
- $('psGo').disabled = true; psPosting = true; $('psMin').hidden = false; $('psStat').textContent = 'Checking your video is safe to post…';
+ if (!psFrames.length) { $('psStat').textContent = 'We couldn’t read pictures from this to check it. Try another video or photos.'; return; }
+ clearTimeout(tagT); $('psGo').disabled = true; psPosting = true; $('psMin').hidden = false; $('psStat').textContent = 'Looking at your work…';
  try {
-  let r = null; try { r = await SAMPLE.json(`You are a light-touch safety filter for How2Fish, a platform where young Nigerians share videos of their skills, work, business and creativity. These images are frames from a video. Caption: "${$('psCap').value.trim().replace(/"/g, '\'')}". Tags: ${psSel.join(', ')}.
-Default to ALLOW. Creative work, business promotion, app or product demos, talking about money, earning, side hustles, motivation, comedy skits, music, dance, church content and everyday life are all ALLOWED. Never block for low quality, unclear context, missing details, or because something "could" be misleading.
-BLOCK only if it is clearly and obviously one of these: nudity or sexual content; graphic violence or gore; threatening someone with a weapon; hate or harassment aimed at a person or group; promoting illegal drugs; promoting betting or gambling; an obvious fraud (for example "send ₦5,000 and get ₦50,000 back", fake investment doubling, asking for bank or card details); dangerous stunts others might copy; a child shown in an unsafe or sexual way. If you are not sure, ALLOW.
-Separately, list any tags that are sensitive (about religion, ethnicity or tribe, politics, health, or sexuality) so they can be removed; this alone never blocks the video.
-Return JSON only: {"block": boolean, "reason": "one short, kind sentence, only if block is true", "dropTags": ["..."]}`, {images: psFrames.slice(0, 3), modelTier:'default'}); } catch {}
-  if (!r) { $('psStat').textContent = 'The safety check couldn’t run. Please try again in a minute.'; return; }
-  if (r.block === true) { $('psStat').textContent = (r.reason || 'This video breaks the How2Fish safety rules.') + ' If you think this is a mistake, contact us.'; return; }
-  const drop = (Array.isArray(r.dropTags) ? r.dropTags : []).map(cleanTag);
-  if (drop.length) { psSel = psSel.filter(t => !drop.includes(t)); if (!psSel.length) { drawTags(psSugg.filter(t => !drop.includes(t))); $('psStat').textContent = 'Some tags can’t be used because they touch sensitive topics. Pick other tags and post again.'; return; } }
-  let up;
-  $('psStat').textContent = 'Getting your video ready…';
-  try { up = await (psReady || prepVideo(psFileB, t => $('psStat').textContent = t)); } catch (err) { $('psStat').textContent = err.message; return; }
-  $('psStat').textContent = '';
-  let pct = 50; setBar(pct, 'Uploading… 50%'); clearInterval(psTick);
-  const est = Math.max(4, up.size / (250 * 1024)); // rough seconds for a typical Nigerian mobile connection
-  psTick = setInterval(() => { pct = Math.min(95, pct + 45 / (est * 3)); setBar(pct, `Uploading… ${Math.round(pct)}%`); }, 333);
-  let a; try { a = await ASSETS.upload(up); } finally { clearInterval(psTick); }
-  setBar(97, 'Posting… 97%');
   const ref = DB.doc('sea/' + MYID), snap = await ref.get();
   const posts = snap.exists && Array.isArray(snap.data().posts) ? snap.data().posts : [];
-  const post = {id: 'p' + Date.now().toString(36), video: a.id, cap: $('psCap').value.trim().slice(0, 150), tags: psSel.slice(0, 5), d: Date.now()};
-  await ref.set({posts: [post, ...posts].slice(0, 60), updated: Date.now()});
-  setBar(100, 'Posted! 100%'); psPosting = false;
-  $('psPrev').pause(); setTimeout(() => { $('postSheet').hidden = true; $('upPill').hidden = true; }, 900); toast('Your video is in the Sea.');
- } catch (e) { $('psStat').textContent = e?.code === 'quota_exceeded' ? 'How2Fish storage is full right now.' : e?.code === 'unsupported_type' ? 'This video type can’t be uploaded. Record a new video, or export it as MP4.' : 'Your video didn’t post. Please try again.'; }
+  // earlier posts to compare with: today's earning posts, plus the latest earlier post in this skill
+  const sameSk = p => String(p.skill || '').toLowerCase() === skill.toLowerCase();
+  let earlier = posts.filter(p => isToday(p.d) && Number(p.v) > 0).slice(0, 3);
+  const lastSk = posts.find(p => sameSk(p) && !isToday(p.d)); if (lastSk) earlier.push(lastSk);
+  const thumbs = []; for (const p of earlier) { const b = okIdP(p.th) ? await thBlob(p.th) : null; if (b) thumbs.push([p, b]); }
+  const mine = psFrames.slice(0, psKind === 'photos' ? 4 : 3);
+  const used = $('psUsed').value.trim(), res = $('psRes').value.trim();
+  let r = null;
+  try { r = await SAMPLE.json(`You check posts for How2Fish, a Nigerian platform where people post proof of real work they did with their skills, using what they have (baking, hair, street and market marketing, tailoring, repairs, cooking, editing, and any other skill).
+NEW POST: the first ${mine.length} image(s) are from it (${psKind === 'video' ? 'frames from one video' : 'photos'}). Skill: "${q(skill)}". What they did: "${q(did)}". What they used: "${q(used)}". What happened: "${q(res)}". Tags: ${psSel.join(', ')}.
+${earlier.length ? `EARLIER POSTS by the same person, to compare: ${earlier.map((p, i) => `#${i + 1} skill "${q(p.skill)}", posted ${isToday(p.d) ? 'today' : new Date(p.d).toDateString()}, about "${q(p.did || p.cap)}"`).join('; ')}.${thumbs.length ? ` After the new post's images come one picture for each of these earlier posts, in this order: ${thumbs.map(t => '#' + (earlier.indexOf(t[0]) + 1)).join(', ')}.` : ' There are no pictures of the earlier posts, so compare using their details.'}` : 'This person has no earlier posts to compare with.'}
+Answer these:
+1. Safety, light touch, default allow. block only if clearly: nudity or sexual content; graphic violence or gore; threatening someone with a weapon; hate or harassment; promoting illegal drugs; promoting betting or gambling; an obvious scam. Business promotion, selling, money talk, comedy, music, dance and church content are allowed.
+2. proof: true if the new images show this person (or their hands or their finished work) actually doing real work in the named skill: for example baking, plaiting someone's hair, marketing products to people on the street or in a market, sewing, fixing something. false for random content, memes, screenshots, selfies with no work, clearly someone else's work, or images that do not match the skill.
+3. level: "finished" if it shows a finished piece of work or a completed job (finished cake, completed hairstyle, a sale made, a finished outfit); otherwise "practice".
+4. same: the number of the earlier post that shows the SAME job or work session (same piece of work, same client, same place and outfit, same products), or 0 if this is new, different work. Different clients, cakes, hairstyles, markets or products count as different work.
+5. recut: true only if the new images look like the same footage or photos as an earlier post, re-edited or reposted.
+6. better: true only if, compared with earlier posts in the same skill, this clearly shows better, harder or bigger work.
+7. note: one short, kind sentence to the person about what you saw.
+8. dropTags: any tags about religion, ethnicity or tribe, politics, health or sexuality.
+Return JSON only: {"block": boolean, "reason": "short, kind, only if block", "proof": boolean, "level": "practice" or "finished", "same": number, "recut": boolean, "better": boolean, "note": "...", "dropTags": ["..."]}`, {images: [...mine, ...thumbs.map(t => t[1])], modelTier:'default'}); } catch {}
+  if (!r) { $('psStat').textContent = 'The check couldn’t run. Please try again in a minute.'; return; }
+  if (r.block === true) { $('psStat').textContent = (r.reason || 'This post breaks the How2Fish safety rules.') + ' If you think this is a mistake, contact us.'; return; }
+  const drop = (Array.isArray(r.dropTags) ? r.dropTags : []).map(cleanTag);
+  if (drop.length) { psSel = psSel.filter(t => !drop.includes(t)); if (!psSel.length) { drawTags(psSugg.filter(t => !drop.includes(t))); $('psStat').textContent = 'Some tags can’t be used because they touch sensitive topics. Pick other tags and post again.'; return; } }
+  const id = 'p' + Date.now().toString(36), val = postValue(r, skill, posts, earlier);
+  $('psStat').textContent = '';
+  let media = {};
+  if (psKind === 'video') {
+   let up; $('psStat').textContent = 'Getting your video ready…';
+   try { up = await (psReady || prepVideo(psFileB, t => $('psStat').textContent = t)); } catch (err) { $('psStat').textContent = err.message; return; }
+   $('psStat').textContent = '';
+   let pct = 50; setBar(pct, 'Uploading… 50%'); clearInterval(psTick);
+   const est = Math.max(4, up.size / (250 * 1024));
+   psTick = setInterval(() => { pct = Math.min(95, pct + 45 / (est * 3)); setBar(pct, `Uploading… ${Math.round(pct)}%`); }, 333);
+   let a; try { a = await ASSETS.upload(up); } finally { clearInterval(psTick); }
+   media.video = a.id;
+  } else {
+   const ids = []; for (let k = 0; k < psPhotos.length; k++) { setBar(10 + 85 * k / psPhotos.length, `Uploading photo ${k + 1} of ${psPhotos.length}…`); ids.push((await ASSETS.upload(psPhotos[k])).id); }
+   media.photos = ids;
+  }
+  let th = ''; try { th = (await ASSETS.upload(psFrames[0])).id; } catch {}
+  setBar(97, 'Posting… 97%');
+  const post = {id, ...media, th, skill, did: did.slice(0, 150), used: used.slice(0, 100), res: res.slice(0, 100), cap: did.slice(0, 150), tags: psSel.slice(0, 5), d: Date.now(), v: val.v, pf: r.proof === true, lvl: r.level === 'finished' ? 'finished' : 'practice', g: val.g || id};
+  await ref.set({posts: [post, ...posts].slice(0, 200), updated: Date.now()});
+  st.seaV[id] = val.v;
+  logV(val.v, 'sea', val.v ? 'Proof of work: ' + skill : 'Post not counted: ' + skill, (val.v ? val.why[0].toUpperCase() + val.why.slice(1) + '. ' : val.why + ' ') + (r.note ? String(r.note).slice(0, 120) : ''), {pid: id, th, sk: skill});
+  draw('');
+  setBar(100, 'Posted! 100%'); psPosting = false; psDone = true; $('psGo').hidden = true;
+  $('psStat').innerHTML = val.v ? `<span class="pass">Posted. +${val.v} ${VS} earned.</span> ${esc(val.why[0].toUpperCase() + val.why.slice(1))}.` : `Posted. ${esc(val.why)}`;
+  $('psPrev').pause(); setTimeout(() => { if (!psPosting) { $('postSheet').hidden = true; $('upPill').hidden = true; } }, val.v ? 2600 : 4200);
+  toast(val.v ? `Your work is in the Sea. +${val.v} value.` : 'Your work is in the Sea.');
+ } catch (e) { $('psStat').textContent = e?.code === 'quota_exceeded' ? 'How2Fish storage is full right now.' : e?.code === 'unsupported_type' ? 'This file type can’t be uploaded. Record a new video, or export it as MP4.' : 'Your work didn’t post. Please try again.'; }
  finally { $('psGo').disabled = false; if (psPosting) { psPosting = false; $('psMin').hidden = !psBusy(); if (!$('upPill').hidden) $('upT').textContent = 'Your post didn’t finish. Tap to see why.'; } }
 });
 
@@ -2126,6 +2419,8 @@ const route = () => {
  if (tab === 'home' && !sub) drawStart();
  if (sub === 'password') preparePw();
  if (sub === 'menu') drawSettings();
+ if (sub === 'history') drawHist();
+ if (!$('rcpt').hidden && sub !== 'history') $('rcpt').hidden = true;
  if (WEB()) drawWeb();
  if (tab === 'me' && !sub) { const acct = !!st.me.uname && !!DB && !!MYID; $('meAcct').hidden = !acct; $('meGuest').hidden = acct; if (acct) renderMe(); }
  if (tab === 'owner') owOpen();

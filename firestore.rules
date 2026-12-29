@@ -19,6 +19,11 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isOwner() || (signedIn() && request.auth.uid == uid && !blocked(uid));
     }
+    // Hires: who contacted whom through How2Fish, and their reviews. Anyone can read; only the hirer writes theirs.
+    match /hires/{uid} {
+      allow read: if true;
+      allow write: if signedIn() && request.auth.uid == uid && !blocked(uid);
+    }
     // Rewire videos, courses, prices, daily skills, settings, blocked list: owner only.
     match /content/{doc} {
       allow read: if true;
