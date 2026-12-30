@@ -320,8 +320,8 @@ pages.home = () => {
  <p class="quote">Fish don’t follow hooks. They follow bait.</p>
  ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : ''}
  <h3 style="margin-top:6px">Where are you starting from?</h3>
-  <div class="card person"><div class="think"><q>I don’t have any value.</q><img class="stk" src="thinking.webp" alt="Someone thinking hard" width="88" height="88"></div><h3 class="dt">Discover yourself.</h3><p class="acc q">Find out what is inside you.</p><a class="btn" href="#discover">Discover your value</a></div>
-  <div class="card person"><div class="think"><q>I don’t have any skills.</q><img class="stk" src="stuck.webp" alt="Someone with hands on his head" width="88" height="88"></div><h3 class="dt">Discover your skill.</h3><p class="acc q">Find out what your hands and mind can learn.</p><a class="btn" href="#skills">Find a skill to learn</a></div>
+  <div class="card person"><div class="think"><q>I don’t have any value.</q><video class="stk" src="thinking.mp4" poster="thinking.jpg" muted loop playsinline preload="auto" aria-label="Someone thinking hard" width="88" height="88"></video></div><h3 class="dt">Discover yourself.</h3><p class="acc q">Find out what is inside you.</p><a class="btn" href="#discover">Discover your value</a></div>
+  <div class="card person"><div class="think"><q>I don’t have any skills.</q><video class="stk" src="stuck.mp4" poster="stuck.jpg" muted loop playsinline preload="auto" aria-label="Someone with hands on his head" width="88" height="88"></video></div><h3 class="dt">Discover your skill.</h3><p class="acc q">Find out what your hands and mind can learn.</p><a class="btn" href="#skills">Find a skill to learn</a></div>
   <div class="card person"><div class="think"><q>I don’t have money to start a business.</q></div><h3 class="dt">Discover your opportunity.</h3><p class="acc q">Find out what you can start with what you already have.</p><a class="btn" href="#business/zero">See businesses with little or no money</a></div>
  <div class="card"><div class="row sb"><h3>Your progress</h3><span class="pill g">${known}/7</span></div><div class="bar"><i style="width:${known / 7 * 100}%"></i></div><p class="soft small">By the end you should know these 7 things:</p>
   <div class="list">${seven.map(([t, on, h]) => `<a class="check${on ? ' on' : ''}" href="${h}" style="text-decoration:none">${tickBox(on)}<span>${esc(t)}</span></a>`).join('')}</div></div>
@@ -519,6 +519,30 @@ const route = () => {
  if (tab === 'business' && sub === 'calculator') drawCalc();
  if (!(tab === 'discover' && sub === 'q')) window.scrollTo(0, 0);
 };
+// ---------- stickers: only the card that fills most of the screen plays ----------
+let stkRaf = 0;
+const stickers = () => {
+ stkRaf = 0;
+ const vs = [...document.querySelectorAll('video.stk')];
+ if (!vs.length) return;
+ const vh = innerHeight;
+ let best = null, bestD = Infinity;
+ vs.forEach(v => {
+  const r = (v.closest('.person') || v).getBoundingClientRect();
+  if (Math.min(r.bottom, vh) - Math.max(r.top, 0) < r.height * 0.4) return;
+  const d = Math.abs((r.top + r.bottom) / 2 - vh * 0.45);
+  if (d < bestD) { bestD = d; best = v; }
+ });
+ vs.forEach(v => {
+  if (v === best && !document.hidden) { if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+  else if (!v.paused) v.pause();
+ });
+};
+const stkSoon = () => { if (!stkRaf) stkRaf = requestAnimationFrame(stickers); };
+addEventListener('scroll', stkSoon, {passive: true});
+addEventListener('resize', stkSoon);
+document.addEventListener('visibilitychange', stkSoon);
+new MutationObserver(stkSoon).observe(document.getElementById('app'), {childList: true});
 addEventListener('hashchange', route);
 
 // ---------- actions ----------
