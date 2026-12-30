@@ -317,9 +317,8 @@ pages.home = () => {
  return `<section class="pg">
  <div class="top"><img class="lg-d" src="logo-h.png" alt="How2Fish"><img class="lg-l" src="logo-light.png" alt="How2Fish"><button type="button" class="ib" data-act="menu" aria-label="Menu">${ICONS.menu}</button></div>
  <h1 class="hero"><span class="ln">Money doesn’t follow luck.</span><span class="ln acc">It follows value.</span></h1>
- <p class="lede">You don’t have to start with a lot. You have to discover what you have, understand what you can do with it, and learn how to turn it into value.</p>
  <p class="quote">Fish don’t follow hooks. They follow bait.</p>
- ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : `<a class="btn lime wide" href="#discover">Start: discover yourself</a>`}
+ ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : ''}
  <h3 style="margin-top:6px">Where are you starting from?</h3>
  <div class="card">
   <div class="person"><div class="think"><q>I don’t have any value.</q><img class="stk" src="thinking.webp" alt="Someone thinking hard" width="96" height="96"></div><h3 class="dt">Discover yourself.</h3><p class="acc q">Find out what is inside you.</p><p class="soft">You may feel useless and without direction, but you have strengths you haven’t seen yet.</p><p class="out">Outcome: I have something to offer.</p><a class="btn" href="#discover">Discover your value</a></div>
