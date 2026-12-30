@@ -520,29 +520,31 @@ const route = () => {
  if (!(tab === 'discover' && sub === 'q')) window.scrollTo(0, 0);
 };
 // ---------- stickers: only the card that fills most of the screen plays ----------
-let stkRaf = 0;
-const stickers = () => {
- stkRaf = 0;
- const vs = [...document.querySelectorAll('video.stk')];
- if (!vs.length) return;
- const vh = innerHeight;
- let best = null, bestD = Infinity;
- vs.forEach(v => {
-  const r = (v.closest('.person') || v).getBoundingClientRect();
-  if (Math.min(r.bottom, vh) - Math.max(r.top, 0) < r.height * 0.4) return;
-  const d = Math.abs((r.top + r.bottom) / 2 - vh * 0.45);
-  if (d < bestD) { bestD = d; best = v; }
- });
- vs.forEach(v => {
-  if (v === best && !document.hidden) { if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+// IntersectionObserver measures against the real phone screen, even when the page
+// sits inside a frame (like the Claude site), so scrolling works everywhere.
+let stkIO = null; const stkRatio = new Map();
+const stkPick = () => {
+ const cards = [...document.querySelectorAll('.person')];
+ let best = null, bestR = 0.15;
+ cards.forEach(c => { const r = stkRatio.get(c) || 0; if (r > bestR + 0.01) { bestR = r; best = c; } });
+ cards.forEach(c => {
+  const v = c.querySelector('video.stk'); if (!v) return;
+  if (c === best && !document.hidden) { if (v.paused) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
   else if (!v.paused) v.pause();
  });
 };
-const stkSoon = () => { if (!stkRaf) stkRaf = requestAnimationFrame(stickers); };
-addEventListener('scroll', stkSoon, {passive: true});
-addEventListener('resize', stkSoon);
-document.addEventListener('visibilitychange', stkSoon);
-new MutationObserver(stkSoon).observe(document.getElementById('app'), {childList: true});
+const stkSetup = () => {
+ if (stkIO) stkIO.disconnect();
+ stkRatio.clear();
+ const cards = document.querySelectorAll('.person');
+ if (!cards.length) return;
+ if (!('IntersectionObserver' in window)) { const v = document.querySelector('video.stk'); if (v) { v.muted = true; v.play().catch(() => {}); } return; }
+ const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
+ stkIO = new IntersectionObserver(es => { es.forEach(e => stkRatio.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); stkPick(); }, {threshold: th});
+ cards.forEach(c => stkIO.observe(c));
+};
+document.addEventListener('visibilitychange', stkPick);
+new MutationObserver(stkSetup).observe(document.getElementById('app'), {childList: true});
 addEventListener('hashchange', route);
 
 // ---------- actions ----------
