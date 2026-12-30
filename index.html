@@ -100,6 +100,39 @@ textarea.t{min-height:84px;resize:vertical}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--soft);cursor:pointer;background:none;border:0;padding:0}
 .fine{text-align:center;color:var(--grey);font-size:13px;margin-top:10px}
 @media (min-width:700px){main{padding-top:24px}}
+/* ---------- tablet ---------- */
+@media (min-width:760px){
+ main{max-width:960px;padding:32px 36px 130px}
+ .pg{gap:20px}
+ h1.hero{font-size:50px}
+ .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .people .person{display:flex;flex-direction:column;gap:4px}
+ .people .person .acc.q{margin-bottom:14px}
+ .people .person .btn{margin-top:auto}
+ .people .person:last-child:nth-child(odd){grid-column:1/-1}
+ .pg>.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pg>.card .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pg>.card:has(>label.f){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+ .pg>.card:has(>label.f)>:not(label.f){grid-column:1/-1}
+ .sheet{align-items:center}
+ .sheet .in{border-radius:24px;max-width:560px}
+}
+/* ---------- laptop: side menu ---------- */
+@media (min-width:1100px){
+ body{padding-left:248px}
+ main{max-width:1120px;padding:36px 48px 60px}
+ .top img{display:none!important}
+ .top{justify-content:flex-end}
+ .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .people .person:last-child:nth-child(odd){grid-column:auto}
+ .tabs{left:0;top:0;bottom:0;transform:none;width:248px;border-radius:0;grid-template-columns:1fr;align-content:start;gap:6px;padding:104px 16px 24px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-right:1px solid var(--line)}
+ .tabs::before{content:'';position:absolute;left:28px;top:34px;width:140px;height:38px;background:url(logo-h.png) left center/contain no-repeat}
+ :root[data-theme=light] .tabs::before{background-image:url(logo-light.png)}
+ .tabs a{display:flex;justify-content:flex-start;align-items:center;gap:14px;padding:0 16px;min-height:52px;font-size:16px;border-radius:14px}
+ .tabs a:hover{background:rgba(127,127,127,.12)}
+ .toast{left:calc(50% + 124px);bottom:28px}
+ .sheet{padding-left:248px}
+}
 </style>
 <script src="config.js"></script>
 <script src="web.js"></script>
@@ -320,9 +353,11 @@ pages.home = () => {
  <p class="quote">Fish don’t follow hooks. They follow bait.</p>
  ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : ''}
  <h3 style="margin-top:6px">Where are you starting from?</h3>
+ <div class="people">
   <div class="card person"><div class="think"><q>I don’t have any value.</q><video class="stk" src="thinking.mp4" poster="thinking.jpg" muted loop playsinline preload="auto" aria-label="Someone thinking hard" width="88" height="88"></video></div><h3 class="dt">Discover yourself.</h3><p class="acc q">Find out what is inside you.</p><a class="btn" href="#discover">Discover your value</a></div>
   <div class="card person"><div class="think"><q>I don’t have any skills.</q><video class="stk" src="stuck.mp4" poster="stuck.jpg" muted loop playsinline preload="auto" aria-label="Someone with hands on his head" width="88" height="88"></video></div><h3 class="dt">Discover your skill.</h3><p class="acc q">Find out what your hands and mind can learn.</p><a class="btn" href="#skills">Find a skill to learn</a></div>
   <div class="card person"><div class="think"><q>I don’t have money to start a business.</q></div><h3 class="dt">Discover your opportunity.</h3><p class="acc q">Find out what you can start with what you already have.</p><a class="btn" href="#business/zero">See businesses with little or no money</a></div>
+ </div>
  <div class="card"><div class="row sb"><h3>Your progress</h3><span class="pill g">${known}/7</span></div><div class="bar"><i style="width:${known / 7 * 100}%"></i></div><p class="soft small">By the end you should know these 7 things:</p>
   <div class="list">${seven.map(([t, on, h]) => `<a class="check${on ? ' on' : ''}" href="${h}" style="text-decoration:none">${tickBox(on)}<span>${esc(t)}</span></a>`).join('')}</div></div>
  <h3 style="margin-top:6px">Schools</h3>
