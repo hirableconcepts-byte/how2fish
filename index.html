@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 main{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
 .pg{display:grid;gap:16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
-.top img{height:42px}
+.top img{height:30px;width:auto;display:block}
 .ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex:none}
 .lede{font-size:17px;color:var(--soft)}
 .acc{color:var(--acc)}
@@ -316,7 +316,7 @@ pages.home = () => {
  const nd = nextDay(), done = planDone(), seven = SEVEN(), known = seven.filter(x => x[1]).length;
  return `<section class="pg">
  <div class="top"><img class="lg-d" src="logo-h.png" alt="How2Fish"><img class="lg-l" src="logo-light.png" alt="How2Fish"><button type="button" class="ib" data-act="menu" aria-label="Menu">${ICONS.menu}</button></div>
- <h1>From nothing<br><span class="acc">to something.</span></h1>
+ <h1>Money doesn’t<br>follow luck.<br><span class="acc">It follows value.</span></h1>
  <p class="lede">You don’t have to start with a lot. You have to discover what you have, understand what you can do with it, and learn how to turn it into value.</p>
  <p class="quote">Fish don’t follow hooks. They follow bait.</p>
  ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : `<a class="btn lime wide" href="#discover">Start: discover yourself</a>`}
