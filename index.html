@@ -58,6 +58,7 @@ input.t,select.t,textarea.t{width:100%;border:1px solid var(--line);background:v
 textarea.t{min-height:84px;resize:vertical}
 .bar{height:8px;border-radius:8px;background:var(--card2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--lime);border-radius:8px;width:0;transition:width .3s}
+.people{display:grid;gap:16px}
 .person{display:grid;gap:4px}
 .person .btn{margin-top:8px}
 .person q{display:block;font:800 24px/1.15 Outfit,sans-serif;quotes:'“' '”';margin-top:4px}
@@ -100,8 +101,8 @@ textarea.t{min-height:84px;resize:vertical}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--soft);cursor:pointer;background:none;border:0;padding:0}
 .fine{text-align:center;color:var(--grey);font-size:13px;margin-top:10px}
 @media (min-width:700px){main{padding-top:24px}}
-/* ---------- tablet ---------- */
-@media (min-width:760px){
+/* ---------- tablet held sideways (upright tablets keep the phone layout) ---------- */
+@media (min-width:760px) and (orientation:landscape){
  main{max-width:960px;padding:32px 36px 130px}
  .pg{gap:20px}
  h1.hero{font-size:50px}
@@ -117,8 +118,8 @@ textarea.t{min-height:84px;resize:vertical}
  .sheet{align-items:center}
  .sheet .in{border-radius:24px;max-width:560px}
 }
-/* ---------- laptop: side menu ---------- */
-@media (min-width:1100px){
+/* ---------- laptop / big tablet sideways: side menu ---------- */
+@media (min-width:1100px) and (orientation:landscape){
  body{padding-left:248px}
  main{max-width:1120px;padding:36px 48px 60px}
  .top img{display:none!important}
@@ -557,14 +558,18 @@ const route = () => {
 // ---------- stickers: only the card that fills most of the screen plays ----------
 // IntersectionObserver measures against the real phone screen, even when the page
 // sits inside a frame (like the Claude site), so scrolling works everywhere.
-let stkIO = null, stkHover = null; const stkRatio = new Map();
+let stkIO = null; const stkRatio = new Map();
 const stkPick = () => {
  const cards = [...document.querySelectorAll('.person')];
- // the card taking up the most of the screen wins; a near-tie (within 15%) goes to the higher card
+ // side by side (tablet sideways, laptop): every sticker on screen plays
+ if (cards.length > 1 && Math.abs(cards[0].offsetTop - cards[1].offsetTop) < 4) {
+  cards.forEach(c => { const v = c.querySelector('video.stk'); if (!v) return;
+   if ((stkRatio.get(c) || 0) > 40 && !document.hidden) { if (v.paused) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } } else if (!v.paused) v.pause(); });
+  return;
+ }
+ // stacked (phone, tablet upright): the card taking up the most of the screen wins; a near-tie (within 15%) goes to the higher card
  let best = null, bestH = 40;
  cards.forEach(c => { const h = stkRatio.get(c) || 0; if (h > bestH * 1.15) { bestH = h; best = c; } });
- // side-by-side cards on tablet/laptop take the same space: the one under the mouse wins
- if (stkHover && cards.includes(stkHover) && (stkRatio.get(stkHover) || 0) >= bestH / 1.15) best = stkHover;
  cards.forEach(c => {
   const v = c.querySelector('video.stk'); if (!v) return;
   if (c === best && !document.hidden) { if (v.paused) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
@@ -580,9 +585,9 @@ const stkSetup = () => {
  const th = []; for (let i = 0; i <= 50; i++) th.push(i / 50);
  stkIO = new IntersectionObserver(es => { es.forEach(e => stkRatio.set(e.target, e.isIntersecting ? e.intersectionRect.height : 0)); stkPick(); }, {threshold: th});
  cards.forEach(c => stkIO.observe(c));
- cards.forEach(c => { c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stkHover = c; stkPick(); } }); c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && stkHover === c) { stkHover = null; stkPick(); } }); });
 };
 document.addEventListener('visibilitychange', stkPick);
+addEventListener('resize', () => setTimeout(stkPick, 250));
 new MutationObserver(stkSetup).observe(document.getElementById('app'), {childList: true});
 addEventListener('hashchange', route);
 
