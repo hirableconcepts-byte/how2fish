@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(34px,9vw,46px)} h2{font-size:24px} h3{font-size:19px}
-h1.st{font-size:clamp(32px,8.5vw,42px);margin-top:10px} h2.q{font-size:21px;margin:8px 0 6px;line-height:1.2}
+h1.st{font-size:clamp(32px,8.5vw,42px);margin-top:10px} h2.q{font-size:21px;margin:8px 0 6px;line-height:1.2} h3.q{font-size:18px;margin:6px 0 8px;line-height:1.25} .said{color:var(--ink,inherit);display:block;margin:4px 0}
 p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -322,9 +322,9 @@ pages.home = () => {
  ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : `<a class="btn lime wide" href="#discover">Start: discover yourself</a>`}
  <h3 style="margin-top:6px">Where are you starting from?</h3>
  <div class="card">
-  <div class="person"><span class="pill r">Person 1</span><q>I don’t have any value.</q><p class="soft">You feel useless and without direction.</p><p><b>↓ Discover your strengths and potential.</b></p><p class="out">Outcome: I have something to offer.</p><a class="btn" href="#discover">Discover yourself</a></div>
-  <div class="person"><span class="pill o">Person 2</span><q>I don’t have any skills.</q><p class="soft">You don’t know what you can learn or where to begin.</p><p><b>↓ Identify a skill and learn to apply it.</b></p><p class="out">Outcome: I can become useful and employable.</p><a class="btn" href="#skills">Find a skill to learn</a></div>
-  <div class="person"><span class="pill o">Person 3</span><q>I don’t have money to start a business.</q><p class="soft">You believe capital is the only thing standing between you and success.</p><p><b>↓ Discover capital-light opportunities.</b></p><p class="out">Outcome: I can start with the resources available to me.</p><a class="btn" href="#business/zero">See businesses with little or no money</a></div>
+  <div class="person"><h2>Discover your value.</h2><h3 class="acc q">What do you have inside you?</h3><p class="soft">If you’ve ever said <b class="said">“I don’t have any value.”</b> You may feel useless and without direction, but you have strengths you haven’t seen yet.</p><p class="out">Outcome: I have something to offer.</p><a class="btn" href="#discover">Discover yourself</a></div>
+  <div class="person"><h2>Discover your skill.</h2><h3 class="acc q">What can your hands and mind learn?</h3><p class="soft">If you’ve ever said <b class="said">“I don’t have any skills.”</b> You don’t know what to learn or where to begin, so we’ll show you skills you can learn and use.</p><p class="out">Outcome: I can become useful and employable.</p><a class="btn" href="#skills">Find a skill to learn</a></div>
+  <div class="person"><h2>Discover your opportunity.</h2><h3 class="acc q">What can you start with what you already have?</h3><p class="soft">If you’ve ever said <b class="said">“I don’t have money to start a business.”</b> Money isn’t the only thing standing between you and success. Many businesses start small.</p><p class="out">Outcome: I can start with the resources available to me.</p><a class="btn" href="#business/zero">See businesses with little or no money</a></div>
  </div>
  <div class="card"><div class="row sb"><h3>Your progress</h3><span class="pill g">${known}/7</span></div><div class="bar"><i style="width:${known / 7 * 100}%"></i></div><p class="soft small">By the end you should know these 7 things:</p>
   <div class="list">${seven.map(([t, on, h]) => `<a class="check${on ? ' on' : ''}" href="${h}" style="text-decoration:none">${tickBox(on)}<span>${esc(t)}</span></a>`).join('')}</div></div>
