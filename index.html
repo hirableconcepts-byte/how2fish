@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(34px,9vw,46px)} h2{font-size:24px} h3{font-size:19px}
-h1.st{font-size:clamp(32px,8.5vw,42px);margin-top:10px} h2.q{font-size:21px;margin:8px 0 6px;line-height:1.2} h3.q{font-size:18px;margin:6px 0 8px;line-height:1.25} h3.dt{font-size:21px;margin:12px 0 2px} p.q{font-family:Outfit,sans-serif;font-weight:700;font-size:17px;margin:0 0 6px} .think{display:flex;align-items:flex-start;gap:12px;justify-content:space-between} .stk{flex:none;width:96px;height:96px;border-radius:22px;object-fit:cover;border:2px solid var(--line);transform:rotate(4deg);box-shadow:0 6px 18px rgba(0,0,0,.35);margin-top:-4px} .said{color:var(--ink,inherit);display:block;margin:4px 0}
+h1.hero{font-size:min(6.9vw,40px);letter-spacing:-.03em} h1.hero .ln{display:block;white-space:nowrap} h1.st{font-size:clamp(32px,8.5vw,42px);margin-top:10px} h2.q{font-size:21px;margin:8px 0 6px;line-height:1.2} h3.q{font-size:18px;margin:6px 0 8px;line-height:1.25} h3.dt{font-size:21px;margin:12px 0 2px} p.q{font-family:Outfit,sans-serif;font-weight:700;font-size:17px;margin:0 0 6px} .think{display:flex;align-items:flex-start;gap:12px;justify-content:space-between} .stk{flex:none;width:96px;height:96px;border-radius:22px;object-fit:cover;border:2px solid var(--line);transform:rotate(4deg);box-shadow:0 6px 18px rgba(0,0,0,.35);margin-top:-4px} .said{color:var(--ink,inherit);display:block;margin:4px 0}
 p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -316,7 +316,7 @@ pages.home = () => {
  const nd = nextDay(), done = planDone(), seven = SEVEN(), known = seven.filter(x => x[1]).length;
  return `<section class="pg">
  <div class="top"><img class="lg-d" src="logo-h.png" alt="How2Fish"><img class="lg-l" src="logo-light.png" alt="How2Fish"><button type="button" class="ib" data-act="menu" aria-label="Menu">${ICONS.menu}</button></div>
- <h1>Money doesn’t<br>follow luck.<br><span class="acc">It follows value.</span></h1>
+ <h1 class="hero"><span class="ln">Money doesn’t follow luck.</span><span class="ln acc">It follows value.</span></h1>
  <p class="lede">You don’t have to start with a lot. You have to discover what you have, understand what you can do with it, and learn how to turn it into value.</p>
  <p class="quote">Fish don’t follow hooks. They follow bait.</p>
  ${st.plan.start ? `<div class="card lime"><div class="row sb"><b style="font-family:Outfit;font-size:18px">What to do ${nd < 0 ? 'next' : 'tomorrow'}</b><span class="pill" style="background:#111;color:var(--lime)">${done}/30 days</span></div>${nd < 0 ? '<p>You finished your 30-day plan. Plan your next 30 days.</p>' : `<p><b>Day ${nd + 1}:</b> ${esc(dayText(nd))}</p>`}<a class="btn dark" href="#plan">Open my plan</a></div>` : `<a class="btn lime wide" href="#discover">Start: discover yourself</a>`}
