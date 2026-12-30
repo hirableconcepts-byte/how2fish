@@ -557,11 +557,14 @@ const route = () => {
 // ---------- stickers: only the card that fills most of the screen plays ----------
 // IntersectionObserver measures against the real phone screen, even when the page
 // sits inside a frame (like the Claude site), so scrolling works everywhere.
-let stkIO = null; const stkRatio = new Map();
+let stkIO = null, stkHover = null; const stkRatio = new Map();
 const stkPick = () => {
  const cards = [...document.querySelectorAll('.person')];
- let best = null, bestR = 0.15;
- cards.forEach(c => { const r = stkRatio.get(c) || 0; if (r > bestR + 0.01) { bestR = r; best = c; } });
+ // the card taking up the most of the screen wins; a near-tie (within 15%) goes to the higher card
+ let best = null, bestH = 40;
+ cards.forEach(c => { const h = stkRatio.get(c) || 0; if (h > bestH * 1.15) { bestH = h; best = c; } });
+ // side-by-side cards on tablet/laptop take the same space: the one under the mouse wins
+ if (stkHover && cards.includes(stkHover) && (stkRatio.get(stkHover) || 0) >= bestH / 1.15) best = stkHover;
  cards.forEach(c => {
   const v = c.querySelector('video.stk'); if (!v) return;
   if (c === best && !document.hidden) { if (v.paused) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
@@ -574,9 +577,10 @@ const stkSetup = () => {
  const cards = document.querySelectorAll('.person');
  if (!cards.length) return;
  if (!('IntersectionObserver' in window)) { const v = document.querySelector('video.stk'); if (v) { v.muted = true; v.play().catch(() => {}); } return; }
- const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
- stkIO = new IntersectionObserver(es => { es.forEach(e => stkRatio.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); stkPick(); }, {threshold: th});
+ const th = []; for (let i = 0; i <= 50; i++) th.push(i / 50);
+ stkIO = new IntersectionObserver(es => { es.forEach(e => stkRatio.set(e.target, e.isIntersecting ? e.intersectionRect.height : 0)); stkPick(); }, {threshold: th});
  cards.forEach(c => stkIO.observe(c));
+ cards.forEach(c => { c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stkHover = c; stkPick(); } }); c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && stkHover === c) { stkHover = null; stkPick(); } }); });
 };
 document.addEventListener('visibilitychange', stkPick);
 new MutationObserver(stkSetup).observe(document.getElementById('app'), {childList: true});
