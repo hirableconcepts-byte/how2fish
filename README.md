@@ -1,8 +1,20 @@
 # How2Fish
 
-**Fish don't follow hooks. They follow bait.**
+**From nothing to something. Fish don't follow hooks. They follow bait.**
 
-How2Fish helps people who feel they have nothing see the value they already have, rewire their mind, build and prove skills for free, grow their value reading, and get found and paid for what they can do.
+How2Fish helps someone who feels they have nothing (no value, no skills, no money) to:
+
+1. **Discover yourself:** answer 9 questions and get a personal discovery report (strengths and possible directions).
+2. **Skill discovery:** digital, practical, business and knowledge-based skills. Each shows what it means, why people pay, what you need, how long it takes, free resources, a practical assignment and how to get your first customer.
+3. **Business discovery:** ideas that fit your money (from ₦0), location, time, interests and resources.
+4. **Startup capital calculator:** how to divide your money, work out profit and reinvest.
+5. **Find a problem, build a business:** problems around you and the businesses that solve them.
+6. **The 30-day action plan:** 30 daily steps from discovering yourself to your first customers.
+7. **Schools:** Confidence builder, Money school, Marketing school, First customer challenge, Business mistakes, Real-life stories, Resource library, Business growth.
+
+Progress is saved on each phone. The aim is that everyone finishes knowing: what I can do, what I need to learn, what problem I can solve, what business I can start, what resources I need, who my first customers could be, and what I should do tomorrow.
+
+The personal AI parts (discovery report, extra business idea, problem-to-business idea) work inside Claude. On this website they need Firebase AI Logic (steps below); without it, the app still gives a report from the answers.
 
 ## What's in this folder
 
