@@ -16,6 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(34px,9vw,46px)} h2{font-size:24px} h3{font-size:19px}
+h1.st{font-size:clamp(32px,8.5vw,42px);margin-top:10px} h2.q{font-size:21px;margin:8px 0 6px;line-height:1.2}
 p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -348,9 +349,9 @@ pages.discover = sub => {
  }
  if (sub === 'report' && st.report) return reportPage();
  return `<section class="pg">
- <span class="pill g">1 · Discover yourself</span>
- <h2>What do you have inside you?</h2>
- <p class="lede">Before business ideas, discover yourself. Many people say they have no skills because they don’t know what counts as a skill.</p>
+ <span class="pill g">Step 1</span>
+ <h1 class="st">Discover yourself.</h1><h2 class="acc q">What do you have inside you?</h2>
+ <p class="lede">Before business ideas, look inward. Many people say they have no skills because they don’t know what counts as a skill.</p>
  <div class="card"><b>You’ll answer ${QS.length} quick questions:</b><ul class="b soft">${QS.slice(0, 6).map(q => `<li>${esc(q.q)}</li>`).join('')}<li>…plus your money, time and location.</li></ul></div>
  <button type="button" class="btn lime wide" data-act="qstart">${Object.keys(st.ans).length ? 'Answer again' : 'Start the questions'}</button>
  ${st.report ? '<a class="btn wide" href="#discover/report">See my discovery report</a>' : ''}
@@ -389,8 +390,8 @@ pages.skills = sub => {
   <div class="list">${SK.filter(x => x.c === c.id).map(x => `<a class="item" href="#skills/${x.id}"><span class="ic">${ICONS[c.id]}</span><span class="tx"><b>${esc(x.n)}${st.dir?.id === x.id ? ' <span class="pill g">Your direction</span>' : ''}</b><span class="s">${esc(x.m)}</span></span>${CHEV}</a>`).join('')}</div></section>`;
  }
  return `<section class="pg">
- <span class="pill g">2 · Skill discovery</span>
- <h2>What can you learn?</h2>
+ <span class="pill g">Step 2</span>
+ <h1 class="st">Skill discovery.</h1><h2 class="acc q">What can your hands and mind learn?</h2>
  <p class="lede">Some people genuinely don’t have marketable skills yet. That’s okay. These are practical skills you can learn without university or a fortune.</p>
  <div class="list">${CATS.map(c => `<a class="item" href="#skills/cat-${c.id}"><span class="ic">${ICONS[c.id]}</span><span class="tx"><b>${esc(c.n)}</b><span class="s">${esc(c.d)}</span></span>${CHEV}</a>`).join('')}</div>
  <div class="card"><b>Each skill shows you:</b><ul class="b soft"><li>What the skill means</li><li>Why people pay for it</li><li>What you need to learn it</li><li>How long it might take to become competent</li><li>Free or affordable learning resources</li><li>A practical assignment</li><li>How to get your first customer</li></ul></div>
@@ -406,8 +407,8 @@ pages.business = sub => {
  const capOpts = [[0, 'Nothing (₦0)'], [5000, '₦5,000'], [20000, '₦20,000'], [50000, '₦50,000'], [100000, '₦100,000'], [250000, 'Above ₦100,000']];
  const res = bf ? findIdeas(f) : [];
  return `<section class="pg">
- <span class="pill g">3 · Business discovery</span>
- <h2>What can I start with what I have?</h2>
+ <span class="pill g">Step 3</span>
+ <h1 class="st">Business discovery.</h1><h2 class="acc q">What can you start with what you already have?</h2>
  <p class="lede">Ideas that fit your real circumstances: your money, location, time, interests and resources.</p>
  <div class="card">
   <label class="f">How much money do you have?<select class="t" id="bCap">${capOpts.map(([v, l]) => `<option value="${v}"${Number(f.cap) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -442,8 +443,8 @@ const ideaHtml = i => {
 const calcPage = () => {
  const c = st.calc || {cap: capOf() ?? 20000, price: 500, cost: 300, units: 20};
  return `<section class="pg">${BACK('#business', 'Business')}
- <span class="pill g">4 · Startup capital calculator</span>
- <h2>Plan your money</h2>
+ <span class="pill g">Step 4</span>
+ <h1 class="st">Startup capital.</h1><h2 class="acc q">How far can your money really go?</h2>
  <div class="card">
   <label class="f">Money you’re starting with (₦)<input class="t" id="cCap" inputmode="numeric" value="${esc(c.cap)}"></label>
   <div id="cSplit"></div>
@@ -468,8 +469,8 @@ const drawCalc = () => {
  ${per <= 0 ? '<p style="color:var(--red)"><b>You’re losing money on each one.</b> Raise your price or lower your cost.</p>' : `<p class="soft small">In a month (4 weeks): <b>${N(mo)}</b>. A healthy split: reinvest <b>${N(mo * .5)}</b>, pay yourself <b>${N(mo * .3)}</b>, save <b>${N(mo * .2)}</b>.</p>`}`;
 };
 const problemPage = () => `<section class="pg">${BACK('#business', 'Business')}
- <span class="pill g">5 · Find a problem, build a business</span>
- <h2>Businesses start from problems</h2>
+ <span class="pill g">Step 5</span>
+ <h1 class="st">Find a problem.</h1><h2 class="acc q">What problem around you is waiting for your solution?</h2>
  <p class="lede">People often think starting a business means finding something to sell. But businesses also begin by finding problems people are willing to pay to solve.</p>
  <b>Look for problems around:</b>
  ${Object.entries(PLACES).map(([pl, rows]) => `<details class="card"><summary style="font-weight:700;cursor:pointer">${esc(pl)}</summary><table class="tbl"><tr><th>Problem people have</th><th>Possible business</th></tr>${rows.map(([p, b]) => `<tr><td>${esc(p)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</table></details>`).join('')}
@@ -487,8 +488,8 @@ pages.plan = sub => {
   <button type="button" class="btn lime" data-act="custsave">Save my list</button><a class="btn" href="#learn/first">First customer challenge</a></section>`;
  const done = planDone(), nd = nextDay();
  return `<section class="pg">
- <span class="pill g">6 · The 30-day action plan</span>
- <h2>Information without action doesn’t change much.</h2>
+ <span class="pill g">Step 6</span>
+ <h1 class="st">Your 30-day plan.</h1><h2 class="acc q">What will you do today that moves you forward?</h2><p class="lede">Information without action doesn’t change much.</p>
  <div class="card"><div class="row sb"><b>Your direction</b>${st.dir ? `<a class="small acc" href="#skills/${st.dir.id}">Change</a>` : ''}</div><p class="${st.dir ? '' : 'soft'}">${st.dir ? esc(st.dir.n) : 'Not chosen yet. Pick one from your discovery report, a skill, or a business idea.'}</p>${st.biz ? `<p class="small soft">Business: <b>${esc(st.biz.n)}</b></p>` : ''}
  <div class="bar"><i style="width:${done / 30 * 100}%"></i></div><p class="grey small">${done} of 30 days done${st.plan.start ? ` · started ${new Date(st.plan.start).toLocaleDateString('en-GB', {day:'numeric', month:'short'})}` : ''}</p>
  ${!st.plan.start ? '<button type="button" class="btn lime" data-act="pstart">Start my 30 days today</button>' : nd >= 0 ? `<div class="ai"><b>Next: Day ${nd + 1}</b><p>${esc(dayText(nd))}</p></div>` : '<p class="acc"><b>All 30 days done. Well done.</b></p>'}
